@@ -1,0 +1,24 @@
+{
+  "name": "Urgencias ASNC · Plan de Acogida",
+  "short_name": "URG ASNC",
+  "description": "Plan de Acogida a Nuevos Profesionales - Servicio de Urgencias Hospitalarias · Área Sanitaria Norte de Córdoba",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#0C52C6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./Icono_URG.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./Icono_URG.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

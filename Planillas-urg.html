@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Planilla de Turnos · Urgencias ASNC</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background-color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    #sheet-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2100px;
+      height: 1200px;
+      transform-origin: 0 0;
+      -webkit-transform-origin: 0 0;
+      will-change: transform;
+    }
+    iframe#sheet {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    #touch-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: transparent;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    #touch-layer.dragging {
+      cursor: grabbing;
+    }
+    .zoom-controls {
+      position: fixed;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      right: calc(14px + env(safe-area-inset-right, 0px));
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+    .zoom-btn {
+      border: 0;
+      border-radius: 10px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .zoom-btn:active {
+      transform: scale(0.94);
+    }
+    .zoom-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .zoom-btn.reset {
+      background: #0C52C6;
+      font-size: 12px;
+      padding: 0 12px;
+    }
+    .zoom-btn.reset:hover {
+      background: #083B93;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="sheet-wrapper">
+      <iframe
+        id="sheet"
+        scrolling="no"
+        src="about:blank"
+        width="2100"
+        height="1200">
+      </iframe>
+    </div>
+    <div id="touch-layer" aria-label="Área interactiva de planilla"></div>
+  </div>
+
+  <div class="zoom-controls" aria-label="Controles de zoom">
+    <button type="button" class="zoom-btn" id="btn-zoom-out" aria-label="Alejar">−</button>
+    <button type="button" class="zoom-btn reset" id="btn-zoom-reset" aria-label="Ajustar a pantalla">100%</button>
+    <button type="button" class="zoom-btn" id="btn-zoom-in" aria-label="Acercar">+</button>
+  </div>
+
+  <script>
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7r3SW61FBwHQH99ofAn6hPsud3amfiSe-9EhTHc3O7Rue3ON7CmXMko332abv3gJ1KlJCXcHS5xug/pubhtml?gid=1238216149&single=true&range=B2:AL55&widget=false&headers=false&chrome=false';
+
+    const preParams = new URLSearchParams((window.location.search || '').split(/[?&]src=/)[0]);
+    const BASE_WIDTH = Math.max(400, parseInt(preParams.get('w'), 10) || 1750);
+    const BASE_HEIGHT = Math.max(300, parseInt(preParams.get('h'), 10) || 1150);
+    const LEFT_MARGIN = preParams.has('m') ? Math.max(0, parseInt(preParams.get('m'), 10) || 0) : 90;
+
+    function resolveSheetUrl() {
+      try {
+        const rawSearch = window.location.search || '';
+        const srcMatch = rawSearch.match(/[?&]src=([\s\S]+)$/);
+        if (!srcMatch || !srcMatch[1]) return DEFAULT_SHEET_URL;
+
+        let rawUrl = srcMatch[1].trim();
+        if (/^https?%3A/i.test(rawUrl)) {
+          rawUrl = decodeURIComponent(rawUrl);
+        }
+
+        const parsed = new URL(rawUrl);
+        if (parsed.protocol !== 'https:' || parsed.hostname !== 'docs.google.com' || !parsed.pathname.startsWith('/spreadsheets/')) {
+          return DEFAULT_SHEET_URL;
+        }
+
+        if (!parsed.searchParams.has('widget')) parsed.searchParams.set('widget', 'false');
+        if (!parsed.searchParams.has('headers')) parsed.searchParams.set('headers', 'false');
+        if (!parsed.searchParams.has('chrome')) parsed.searchParams.set('chrome', 'false');
+
+        return parsed.toString();
+      } catch (err) {
+        return DEFAULT_SHEET_URL;
+      }
+    }
+
+    const viewport = document.getElementById('viewport');
+    const sheetIframe = document.getElementById('sheet');
+    const sheetWrapper = document.getElementById('sheet-wrapper');
+    const touchLayer = document.getElementById('touch-layer');
+    const resetBtn = document.getElementById('btn-zoom-reset');
+
+    if (sheetIframe) {
+      sheetIframe.width = String(BASE_WIDTH);
+      sheetIframe.height = String(BASE_HEIGHT);
+      sheetIframe.src = resolveSheetUrl();
+    }
+
+    const state = {
+      fitScale: 1,
+      scale: 1,
+      minScale: 1,
+      maxScale: 5,
+      x: 0,
+      y: 0,
+      isDragging: false,
+      startX: 0,
+      startY: 0,
+      pinchStartDist: 0,
+      pinchStartScale: 1,
+      lastTapTime: 0
+    };
+
+    function getViewportSize() {
+      return {
+        vw: viewport ? viewport.clientWidth : window.innerWidth,
+        vh: viewport ? viewport.clientHeight : window.innerHeight
+      };
+    }
+
+    function clamp(val, min, max) {
+      return Math.min(Math.max(val, min), max);
+    }
+
+    function clampPosition() {
+      const { vw, vh } = getViewportSize();
+      const totalWidth = (BASE_WIDTH + LEFT_MARGIN) * state.scale;
+      const totalHeight = BASE_HEIGHT * state.scale;
+
+      state.x = totalWidth <= vw ? 0 : clamp(state.x, vw - totalWidth, 0);
+      state.y = totalHeight <= vh ? 0 : clamp(state.y, vh - totalHeight, 0);
+    }
+
+    function applyTransform() {
+      clampPosition();
+      if (sheetWrapper) {
+        const tf = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+        sheetWrapper.style.transform = tf;
+        sheetWrapper.style.webkitTransform = tf;
+      }
+      if (resetBtn) {
+        resetBtn.textContent = Math.round((state.scale / state.fitScale) * 100) + '%';
+      }
+    }
+
+    function fitToScreen() {
+      if (!sheetWrapper) return;
+      const totalBaseWidth = BASE_WIDTH + LEFT_MARGIN;
+      sheetWrapper.style.width = totalBaseWidth + 'px';
+      sheetWrapper.style.height = BASE_HEIGHT + 'px';
+      sheetWrapper.style.paddingLeft = LEFT_MARGIN + 'px';
+
+      const { vw, vh } = getViewportSize();
+      state.fitScale = Math.min(vw / totalBaseWidth, vh / BASE_HEIGHT);
+      state.minScale = state.fitScale;
+      state.maxScale = Math.max(state.fitScale * 5, 2.5);
+      state.scale = state.fitScale;
+      state.x = 0;
+      state.y = 0;
+      applyTransform();
+    }
+
+    function zoomAt(targetScale, focalX, focalY) {
+      const nextScale = clamp(targetScale, state.minScale, state.maxScale);
+      const ratio = nextScale / state.scale;
+      state.x = focalX - (focalX - state.x) * ratio;
+      state.y = focalY - (focalY - state.y) * ratio;
+      state.scale = nextScale;
+      applyTransform();
+    }
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      const { vw, vh } = getViewportSize();
+      zoomAt(state.scale * 1.35, vw / 2, vh / 2);
+    });
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      const { vw, vh } = getViewportSize();
+      zoomAt(state.scale / 1.35, vw / 2, vh / 2);
+    });
+    document.getElementById('btn-zoom-reset').addEventListener('click', fitToScreen);
+
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+      document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+    });
+
+    touchLayer.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        const now = Date.now();
+        const touch = e.touches[0];
+        if (now - state.lastTapTime < 280) {
+          e.preventDefault();
+          const target = state.scale > state.fitScale * 1.2 ? state.fitScale : state.fitScale * 2.4;
+          zoomAt(target, touch.clientX, touch.clientY);
+          state.lastTapTime = 0;
+          return;
+        }
+        state.lastTapTime = now;
+        state.isDragging = true;
+        state.startX = touch.clientX - state.x;
+        state.startY = touch.clientY - state.y;
+      } else if (e.touches.length === 2) {
+        e.preventDefault();
+        state.isDragging = false;
+        const t0 = e.touches[0];
+        const t1 = e.touches[1];
+        state.pinchStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
+        state.pinchStartScale = state.scale;
+      }
+    }, { passive: false });
+
+    touchLayer.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 1 && state.isDragging) {
+        const touch = e.touches[0];
+        state.x = touch.clientX - state.startX;
+        state.y = touch.clientY - state.startY;
+        applyTransform();
+      } else if (e.touches.length === 2 && state.pinchStartDist > 0) {
+        const t0 = e.touches[0];
+        const t1 = e.touches[1];
+        const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+        const midX = (t0.clientX + t1.clientX) / 2;
+        const midY = (t0.clientY + t1.clientY) / 2;
+        zoomAt(state.pinchStartScale * (dist / state.pinchStartDist), midX, midY);
+      }
+    }, { passive: false });
+
+    touchLayer.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) state.pinchStartDist = 0;
+      if (e.touches.length === 1) {
+        state.isDragging = true;
+        state.startX = e.touches[0].clientX - state.x;
+        state.startY = e.touches[0].clientY - state.y;
+      } else if (e.touches.length === 0) {
+        state.isDragging = false;
+      }
+    });
+
+    touchLayer.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoomAt(state.scale * (e.deltaY < 0 ? 1.15 : 0.87), e.clientX, e.clientY);
+    }, { passive: false });
+
+    touchLayer.addEventListener('mousedown', (e) => {
+      state.isDragging = true;
+      touchLayer.classList.add('dragging');
+      state.startX = e.clientX - state.x;
+      state.startY = e.clientY - state.y;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!state.isDragging) return;
+      state.x = e.clientX - state.startX;
+      state.y = e.clientY - state.startY;
+      applyTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      state.isDragging = false;
+      touchLayer.classList.remove('dragging');
+    });
+    touchLayer.addEventListener('dblclick', (e) => {
+      const target = state.scale > state.fitScale * 1.2 ? state.fitScale : state.fitScale * 2.4;
+      zoomAt(target, e.clientX, e.clientY);
+    });
+
+    window.addEventListener('resize', fitToScreen);
+    window.addEventListener('orientationchange', () => setTimeout(fitToScreen, 180));
+    fitToScreen();
+  </script>
+</body>
+</html>

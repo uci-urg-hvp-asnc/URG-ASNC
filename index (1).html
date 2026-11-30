@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0C52C6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="URG ASNC" />
+
+  <!-- Configuración PWA instalable para GitHub Pages -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./Icono_URG.png" />
+  <link rel="apple-touch-icon" href="./Icono_URG.png" />
+
+  <!-- Metadatos Open Graph para vista previa enriquecida en WhatsApp -->
+  <meta name="description" content="Plan de Acogida a Nuevos Profesionales del Servicio de Urgencias · Área Sanitaria Norte de Córdoba. Guías rápidas, videotutoriales, protocolos y planillas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Urgencias ASNC" />
+  <meta property="og:title" content="Urgencias ASNC · Plan de Acogida" />
+  <meta property="og:description" content="Plan de Acogida a Nuevos Profesionales del Servicio de Urgencias Hospitalarias · Área Sanitaria Norte de Córdoba." />
+  <meta property="og:url" content="https://lechado4-lang.github.io/urg-asnc/" />
+  <meta property="og:image" content="https://lechado4-lang.github.io/urg-asnc/Icono_URG.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Urgencias ASNC · Plan de Acogida" />
+  <meta name="twitter:description" content="Plan de Acogida a Nuevos Profesionales · Urgencias Área Sanitaria Norte de Córdoba." />
+  <meta name="twitter:image" content="https://lechado4-lang.github.io/urg-asnc/Icono_URG.png" />
+
+  <title>Urgencias ASNC · Plan de Acogida</title>
+
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            urg: {
+              blue: '#0C52C6',
+              dark: '#083B93',
+              sky: '#9AC2F9',
+              soft: '#EBF2FE',
+              bg: '#F4F7FB',
+              ink: '#1E293B',
+            }
+          },
+          boxShadow: {
+            card: '0 2px 10px rgba(12, 82, 198, 0.06)',
+            soft: '0 10px 32px rgba(12, 82, 198, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.22s ease-out forwards; }
+
+    @keyframes tourPulseRing {
+      0%, 100% {
+        box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.72), 0 0 0 0 rgba(154, 194, 249, 0.85);
+      }
+      50% {
+        box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.72), 0 0 0 8px rgba(154, 194, 249, 0);
+      }
+    }
+    .tour-spotlight-active { animation: tourPulseRing 1.8s ease-in-out infinite; }
+
+    @keyframes tourTapBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .animate-tap-bounce { animation: tourTapBounce 1.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-slate-200/75 text-urg-ink font-sans antialiased min-h-screen flex justify-center">
+
+  <!-- Contenedor Mobile-First -->
+  <div id="app-shell" class="w-full max-w-md min-h-screen bg-urg-bg sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[2rem] sm:shadow-soft sm:border sm:border-slate-200/80 flex flex-col relative overflow-x-hidden">
+
+    <!-- =========================================================
+         1. PANTALLA DE BIENVENIDA / SELECCIÓN DE PERFIL INICIAL
+         ========================================================= -->
+    <section id="profile-screen" class="hidden flex-1 flex flex-col justify-between p-6 bg-white sm:rounded-[2rem] animate-fade-up">
+      <div class="pt-6 flex flex-col items-center text-center">
+        <div class="w-24 h-24 rounded-3xl bg-white shadow-soft border border-blue-100 flex items-center justify-center p-2.5 mb-4">
+          <div id="welcome-logo-container" class="w-full h-full"></div>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-urg-soft text-urg-blue text-[11px] font-extrabold tracking-wide uppercase mb-3">
+          ÁREA SANITARIA NORTE DE CÓRDOBA
+        </span>
+
+        <h1 class="text-3xl font-extrabold text-urg-ink tracking-tight">Urgencias ASNC</h1>
+        <p class="text-slate-500 text-sm mt-1.5 max-w-xs leading-relaxed">
+          Plan de Acogida a Nuevos Profesionales
+        </p>
+      </div>
+
+      <!-- Tarjetas táctiles de selección de perfil -->
+      <div class="my-8 space-y-3.5">
+        <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-400">
+          Selecciona tu perfil profesional
+        </p>
+
+        <!-- Perfil Enfermería -->
+        <button onclick="selectProfile('Enfermería')"
+          class="w-full group text-left p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-urg-blue active:scale-[0.98] transition-all shadow-card flex items-center gap-4 focus:outline-none focus:ring-2 focus:ring-urg-blue">
+          <div class="w-14 h-14 rounded-2xl bg-urg-soft text-urg-blue flex items-center justify-center shrink-0 group-hover:bg-urg-blue group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              <rect x="3" y="3" width="18" height="18" rx="4" stroke-width="1.75" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-lg font-bold text-urg-ink group-hover:text-urg-blue transition-colors">Enfermería</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-snug">
+              Bienvenida general, planillas 2026, Diraya, equipos y protocolos de enfermería.
+            </p>
+          </div>
+          <svg class="w-5 h-5 text-slate-300 group-hover:text-urg-blue transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Perfil TCAE -->
+        <button onclick="selectProfile('TCAE')"
+          class="w-full group text-left p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-urg-blue active:scale-[0.98] transition-all shadow-card flex items-center gap-4 focus:outline-none focus:ring-2 focus:ring-urg-blue">
+          <div class="w-14 h-14 rounded-2xl bg-urg-sky/30 text-urg-dark flex items-center justify-center shrink-0 group-hover:bg-urg-blue group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 class="text-lg font-bold text-urg-ink group-hover:text-urg-blue transition-colors">TCAEs</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-snug">
+              Bienvenida general, planillas 2026, equipos y procedimientos específicos de TCAE.
+            </p>
+          </div>
+          <svg class="w-5 h-5 text-slate-300 group-hover:text-urg-blue transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="text-center pb-2">
+        <p class="text-[11px] text-slate-400">
+          Tu elección se guarda automáticamente. Podrás cambiarla cuando quieras.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. APLICACIÓN PRINCIPAL
+         ========================================================= -->
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+
+      <!-- Cabecera fija corporativa -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pt-3 pb-3 sm:rounded-t-[2rem]">
+        <div class="flex items-center justify-between gap-2">
+          <!-- Identidad corporativa Urgencias ASNC -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="header-logo-container" class="w-9 h-9 shrink-0"></div>
+            <div class="border-l border-urg-blue/30 pl-2.5 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-urg-blue text-white text-[11px] font-extrabold tracking-wide">
+                  URG ASNC
+                </span>
+                <span id="data-source-dot" class="w-2 h-2 rounded-full bg-urg-sky shrink-0" title="Estado de sincronización"></span>
+              </div>
+              <p class="text-[10px] font-semibold text-slate-400 truncate leading-tight mt-0.5">
+                Plan de Acogida
+              </p>
+            </div>
+          </div>
+
+          <!-- Acciones rápidas -->
+          <div id="header-actions" class="flex items-center gap-1.5 shrink-0">
+            <button id="search-toggle-btn" onclick="toggleSearchBar()" title="Buscar documentos" aria-label="Abrir buscador" aria-expanded="false"
+              class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-urg-soft hover:text-urg-blue transition-colors flex items-center justify-center active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </button>
+
+            <button id="tour-help-btn" onclick="startGuidedTour(true)" title="Ver tour guiado" aria-label="Ver tour guiado"
+              class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 hover:bg-urg-soft hover:text-urg-blue transition-colors text-xs font-extrabold flex items-center justify-center active:scale-95">
+              ?
+            </button>
+
+            <button id="install-app-btn" onclick="handleInstallClick()" title="Instalar app en el móvil"
+              class="inline-flex items-center gap-1 px-2.5 py-2 rounded-full bg-urg-blue text-white hover:bg-urg-dark transition-colors text-xs font-bold active:scale-95 shadow-sm">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span class="hidden xs:inline">Instalar</span>
+            </button>
+
+            <button onclick="openProfileSwitcher()" title="Cambiar perfil profesional"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-urg-soft text-urg-dark hover:bg-urg-blue hover:text-white transition-colors text-xs font-bold active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              <span id="header-profile-label">Perfil</span>
+            </button>
+
+            <button id="admin-gear-btn" onclick="openSettingsModal()" title="Panel de Administración y Ajustes"
+              class="hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-urg-ink transition-colors active:scale-95">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Buscador instantáneo global -->
+        <div id="search-bar-container" class="hidden mt-3 relative animate-fade-up">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input id="search-input" type="search" placeholder="Buscar guías, planillas, Diraya, equipos, seguridad..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-urg-bg border border-slate-200/90 text-sm text-urg-ink placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-urg-blue focus:ring-2 focus:ring-urg-blue/20 transition-all" />
+          <button id="clear-search-btn" onclick="clearSearch()" aria-label="Limpiar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Cuerpo principal -->
+      <main class="flex-1 px-4 pt-3 pb-8 space-y-4">
+
+        <!-- Banner de bienvenida (descartable) -->
+        <div id="notice-banner" class="rounded-2xl bg-gradient-to-r from-urg-blue to-urg-dark text-white p-3.5 shadow-card flex items-start gap-3 animate-fade-up">
+          <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4 text-urg-sky" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p id="notice-title" class="text-[11px] font-extrabold uppercase tracking-wider text-urg-sky">
+              Bienvenid@ al Servicio de Urgencias Hospitalarias. ASNC
+            </p>
+            <p id="notice-text" class="text-xs text-white/95 mt-0.5 leading-relaxed">
+              Si ya has accedido a la aplicación en otra ocasión, tienes la opción de recordar cómo funciona haciendo clic en el "?" superior.
+            </p>
+          </div>
+          <button onclick="dismissNotice()" aria-label="Cerrar aviso" class="p-1 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition-colors shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Pestañas principales -->
+        <div id="block-tabs-container" class="grid grid-cols-2 gap-2 p-1.5 bg-white rounded-2xl border border-slate-200/80 shadow-card">
+          <button id="tab-bienvenida" onclick="switchBlock('Bienvenida')"
+            class="py-3 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+            <span class="truncate">General / Bienvenida</span>
+          </button>
+
+          <button id="tab-perfil" onclick="switchBlock(state.profile)"
+            class="py-3 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+            <span id="tab-perfil-text" class="truncate">Enfermería</span>
+          </button>
+        </div>
+
+        <!-- Barra de progreso de recursos vistos (solo en categorías profesionales) -->
+        <div id="category-progress-card" class="hidden p-3 rounded-2xl bg-white border border-slate-200/80 shadow-card space-y-2 animate-fade-up">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-5 h-5 rounded-full bg-urg-soft text-urg-blue flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </span>
+              <span id="category-progress-title" class="text-xs font-bold text-urg-ink truncate">Progreso de recursos</span>
+            </div>
+            <span id="category-progress-summary" class="text-[11px] font-bold text-urg-blue bg-urg-soft px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">
+              0 vistos · 0 pendientes
+            </span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="category-progress-bar" class="h-full bg-gradient-to-r from-urg-blue to-urg-sky rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Filtros por etiquetas -->
+        <div class="-mx-4 px-4 overflow-x-auto no-scrollbar">
+          <div id="tag-filters" class="flex items-center gap-2 pb-1 w-max"></div>
+        </div>
+
+        <!-- Encabezado y contador -->
+        <div class="flex items-center justify-between px-1">
+          <h2 id="section-heading" class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Recursos disponibles
+          </h2>
+          <span id="results-count" class="text-xs font-bold text-urg-blue bg-urg-soft px-2.5 py-0.5 rounded-full">
+            0 recursos
+          </span>
+        </div>
+
+        <!-- Lista de tarjetas -->
+        <div id="resources-list" class="space-y-3"></div>
+
+        <!-- Estado vacío -->
+        <div id="empty-state" class="hidden py-10 px-4 text-center bg-white rounded-2xl border border-dashed border-slate-200">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-urg-ink">No se encontraron recursos</p>
+          <p class="text-xs text-slate-400 mt-1">Prueba con otra palabra clave o selecciona la etiqueta "Todas".</p>
+          <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-urg-soft text-urg-blue text-xs font-bold hover:bg-urg-blue hover:text-white transition-colors">
+            Ver todos los recursos
+          </button>
+        </div>
+      </main>
+
+      <!-- Pie discreto (5 toques rápidos abren el modo administración) -->
+      <footer onclick="handleFooterTap()" class="px-4 py-3 text-center border-t border-slate-200/70 bg-white/70 sm:rounded-b-[2rem] select-none cursor-default">
+        <p class="text-[11px] text-slate-400">
+          Urgencias · Área Sanitaria Norte de Córdoba · Plan de Acogida
+        </p>
+      </footer>
+    </div>
+
+    <!-- =========================================================
+         3. MODAL DE CONTRASEÑA PARA PLANILLAS URGENCIAS 2026
+         ========================================================= -->
+    <div id="password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl animate-fade-up">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <button onclick="closePasswordModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <h3 class="text-lg font-bold text-urg-ink">Acceso a Planillas Urgencias 2026</h3>
+        <p id="password-resource-title" class="text-xs text-slate-500 mt-1 leading-relaxed">
+          Introduce la contraseña de la unidad. Una vez desbloqueado, permanecerá abierto durante toda la sesión.
+        </p>
+
+        <form onsubmit="submitPassword(event)" class="mt-4 space-y-3">
+          <div>
+            <input id="password-input" type="password" autocomplete="off" placeholder="Contraseña de la unidad"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold tracking-wider focus:outline-none focus:bg-white focus:border-urg-blue focus:ring-2 focus:ring-urg-blue/20" />
+            <p id="password-error" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A7.5 7.5 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+              </svg>
+              <span>Contraseña incorrecta. Inténtalo de nuevo.</span>
+            </p>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closePasswordModal()" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition-colors">
+              Cancelar
+            </button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-urg-blue text-white text-sm font-bold hover:bg-urg-dark transition-colors shadow-sm">
+              Desbloquear
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         4. VISOR INTEGRADO A PANTALLA COMPLETA (DRIVE + PLANILLAS)
+         ========================================================= -->
+    <div id="viewer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 flex flex-col">
+      <div class="bg-white border-b border-slate-200 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <button onclick="closeViewerModal()" aria-label="Volver"
+            class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-95 transition-all shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <span id="viewer-type-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-urg-blue">
+              Google Drive
+            </span>
+            <h3 id="viewer-title" class="text-sm font-bold text-urg-ink truncate leading-tight">
+              Documento
+            </h3>
+          </div>
+        </div>
+
+        <a id="viewer-external-btn" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-urg-blue text-white text-xs font-bold hover:bg-urg-dark active:scale-95 transition-all shadow-sm shrink-0">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+          <span class="hidden sm:inline">Abrir en nueva pestaña</span>
+          <span class="sm:hidden">Nueva pestaña</span>
+        </a>
+      </div>
+
+      <!-- Selector rápido para Planillas -->
+      <div id="planillas-selector-bar" class="hidden bg-urg-bg border-b border-slate-200 px-3 py-2.5 shrink-0">
+        <div class="max-w-4xl mx-auto">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-urg-dark flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-urg-blue"></span>
+              Selecciona cuadrante Urgencias 2026
+            </span>
+            <span class="text-[10px] text-slate-500">Pellizca con 2 dedos para ampliar</span>
+          </div>
+          <div id="planillas-tabs" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Contenedor principal del Iframe -->
+      <div class="flex-1 relative bg-slate-100 w-full overflow-hidden">
+        <div id="viewer-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-urg-bg z-10 pointer-events-none transition-opacity duration-300">
+          <div class="w-10 h-10 rounded-full border-4 border-urg-soft border-t-urg-blue animate-spin mb-3"></div>
+          <p class="text-xs font-bold text-slate-600">Cargando documento...</p>
+          <p class="text-[11px] text-slate-400 mt-1">Si tarda, pulsa "Nueva pestaña" arriba a la derecha</p>
+        </div>
+
+        <iframe id="viewer-iframe" src="about:blank"
+          class="w-full h-full border-0 bg-white relative z-20"
+          allow="autoplay; fullscreen"></iframe>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         5. PANEL DE ADMINISTRACIÓN / AJUSTES (OCULTO EN PRODUCCIÓN)
+         ========================================================= -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+      <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-up">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="text-base font-bold text-urg-ink">Administración y Ajustes</h3>
+            <p class="text-xs text-slate-500">Gestiona recursos en vivo, contraseña y Google Sheets</p>
+          </div>
+          <button onclick="closeSettingsModal()" class="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="px-5 pt-3 pb-2 bg-urg-bg/60 border-b border-slate-100 grid grid-cols-3 gap-1.5 shrink-0">
+          <button id="stab-crud" onclick="switchSettingsTab('crud')" class="py-2 px-2 rounded-xl text-xs font-bold transition-all">Recursos</button>
+          <button id="stab-sheets" onclick="switchSettingsTab('sheets')" class="py-2 px-2 rounded-xl text-xs font-bold transition-all">Google Sheets</button>
+          <button id="stab-security" onclick="switchSettingsTab('security')" class="py-2 px-2 rounded-xl text-xs font-bold transition-all">Contraseña</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto flex-1 space-y-4">
+          <!-- TAB 1: CRUD LOCAL -->
+          <div id="settings-pane-crud" class="space-y-4">
+            <form id="resource-form" onsubmit="saveResourceForm(event)" class="p-4 rounded-2xl bg-urg-bg border border-slate-200/80 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 id="form-mode-title" class="text-xs font-extrabold uppercase tracking-wider text-urg-blue">Añadir nuevo recurso</h4>
+                <button id="cancel-edit-btn" type="button" onclick="resetResourceForm()" class="hidden text-[11px] font-bold text-slate-500 hover:text-slate-800 underline">Cancelar edición</button>
+              </div>
+
+              <input type="hidden" id="edit-res-id" />
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Bloque</label>
+                  <select id="res-bloque" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold focus:outline-none focus:border-urg-blue">
+                    <option value="Bienvenida">Bienvenida</option>
+                    <option value="Enfermería">Enfermería</option>
+                    <option value="TCAE">TCAE</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Etiqueta</label>
+                  <input id="res-etiqueta" type="text" placeholder="Ej. Aplicaciones, Equipos..."
+                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold focus:outline-none focus:border-urg-blue" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tipo</label>
+                  <select id="res-tipo" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold focus:outline-none focus:border-urg-blue">
+                    <option value="Vídeo">Vídeo</option>
+                    <option value="Drive">Drive (PDF/Doc)</option>
+                    <option value="Planillas">Planillas</option>
+                    <option value="Enlace">Enlace web</option>
+                  </select>
+                </div>
+                <div class="flex items-end pb-1.5">
+                  <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                    <input id="res-protegido" type="checkbox" class="w-4 h-4 rounded text-urg-blue focus:ring-urg-blue" />
+                    <span>Pedir contraseña</span>
+                  </label>
+                </div>
+              </div>
+
+              <input id="res-titulo" type="text" required placeholder="Título del documento o recurso"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-urg-blue" />
+              <input id="res-descripcion" type="text" placeholder="Descripción breve (opcional)"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-urg-blue" />
+              <input id="res-url" type="url" placeholder="Enlace de Google Drive o URL (https://...)"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-urg-blue" />
+
+              <button type="submit" id="save-res-btn" class="w-full py-2.5 rounded-xl bg-urg-blue text-white text-xs font-bold hover:bg-urg-dark transition-colors shadow-sm">
+                Añadir recurso a la app
+              </button>
+            </form>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catálogo actual (<span id="admin-res-count">0</span>)</h4>
+                <button onclick="restoreDefaultCatalog()" class="text-[11px] font-bold text-urg-blue hover:underline">Restaurar respaldo</button>
+              </div>
+              <div id="admin-resources-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: GOOGLE SHEETS Y ARCHIVOS PWA -->
+          <div id="settings-pane-sheets" class="hidden space-y-4">
+            <div class="p-3.5 rounded-2xl bg-urg-soft border border-urg-sky/60 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-urg-blue"></span>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-urg-dark">Origen de datos</p>
+                  <p id="settings-status-text" class="text-xs font-bold text-urg-ink">Catálogo integrado</p>
+                </div>
+              </div>
+              <button id="restore-demo-btn" onclick="restoreDefaultCatalog()" class="hidden px-2.5 py-1.5 rounded-lg bg-white text-urg-dark text-xs font-bold border border-urg-blue/30 hover:bg-urg-blue hover:text-white transition-colors">
+                Restaurar
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <h4 class="text-xs font-bold text-urg-ink">1. Descargar catálogo actual en CSV</h4>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Exporta el catálogo actual en formato compatible con Google Sheets.
+              </p>
+              <button onclick="downloadCsvCatalog()" class="w-full py-2.5 px-3 rounded-xl bg-urg-ink text-white text-xs font-bold hover:bg-slate-700 transition-colors">
+                Descargar CSV de Contenidos
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-urg-ink">2. Conectar Google Sheets en vivo (CSV)</h4>
+              <input id="sheets-csv-input" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=0&single=true&output=csv"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:bg-white focus:border-urg-blue focus:ring-2 focus:ring-urg-blue/20" />
+              <button onclick="loadFromGoogleSheets()" class="w-full py-2.5 px-3 rounded-xl bg-urg-blue text-white text-xs font-bold hover:bg-urg-dark transition-colors">
+                Conectar y cargar desde Sheets
+              </button>
+              <p id="sheets-feedback" class="hidden text-xs font-semibold mt-1"></p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-urg-soft/70 border border-urg-sky/60 space-y-2">
+              <h4 class="text-xs font-bold text-urg-dark">3. Archivos PWA para GitHub Pages</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                Descarga <code class="font-mono font-bold">manifest.json</code> y <code class="font-mono font-bold">sw.js</code> para subirlos junto a <code class="font-mono font-bold">index.html</code>, <code class="font-mono font-bold">Planillas-urg.html</code> e <code class="font-mono font-bold">Icono_URG.png</code>.
+              </p>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="downloadManifestJson()" class="py-2 px-2.5 rounded-xl bg-white border border-urg-blue/40 text-urg-dark text-xs font-bold hover:bg-urg-blue hover:text-white transition-colors">
+                  manifest.json
+                </button>
+                <button onclick="downloadServiceWorkerJs()" class="py-2 px-2.5 rounded-xl bg-white border border-urg-blue/40 text-urg-dark text-xs font-bold hover:bg-urg-blue hover:text-white transition-colors">
+                  sw.js
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: CONTRASEÑA -->
+          <div id="settings-pane-security" class="hidden space-y-4">
+            <div class="space-y-2">
+              <label for="admin-pass-input" class="block text-xs font-bold text-urg-ink">Contraseña de Planillas Urgencias 2026</label>
+              <div class="flex gap-2">
+                <input id="admin-pass-input" type="text" value="URG2026"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono font-bold focus:outline-none focus:bg-white focus:border-urg-blue" />
+                <button onclick="updateUnitPassword()" class="px-4 py-2.5 rounded-xl bg-urg-blue text-white text-xs font-bold hover:bg-urg-dark transition-colors">
+                  Guardar
+                </button>
+              </div>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-600">Bloquear planillas de nuevo en esta sesión</span>
+              <button onclick="relockSession()" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 font-bold hover:bg-amber-100 transition-colors">
+                Bloquear ahora
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-600">Banner superior de bienvenida</span>
+              <button onclick="restoreNotice()" class="font-bold text-urg-blue hover:underline">
+                Mostrar de nuevo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         6. MODAL GUÍA DE INSTALACIÓN (ANDROID / IPHONE / WHATSAPP)
+         ========================================================= -->
+    <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+      <div class="w-full max-w-sm bg-white rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-fade-up space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-urg-soft text-urg-blue flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-urg-ink">Instalar Urgencias ASNC</h3>
+              <p class="text-[11px] text-slate-500">Tenla siempre a mano con su icono</p>
+            </div>
+          </div>
+          <button onclick="closeInstallModal()" class="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+          <div class="p-3 rounded-2xl bg-urg-bg border border-slate-200/80">
+            <p class="font-bold text-urg-dark mb-1">Si vienes desde WhatsApp:</p>
+            <p>Pulsa en el menú superior (<strong>⋮</strong>) o en el icono de brújula/compartir y elige <strong>Abrir en Chrome</strong> (Android) o <strong>Abrir en Safari</strong> (iPhone).</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <p class="font-bold text-urg-ink mb-1">En Android (Chrome):</p>
+            <p>Pulsa los tres puntos <strong>⋮</strong> arriba a la derecha → <strong>Instalar aplicación</strong> (o <em>Añadir a pantalla de inicio</em>).</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <p class="font-bold text-urg-ink mb-1">En iPhone (Safari):</p>
+            <p>Pulsa el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) → <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</p>
+          </div>
+        </div>
+
+        <button onclick="closeInstallModal()" class="w-full py-3 rounded-xl bg-urg-blue text-white text-sm font-bold hover:bg-urg-dark transition-colors">
+          Entendido
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         7. MODAL DE TOUR GUIADO CON FOCO INTERACTIVO (SPOTLIGHT)
+         ========================================================= -->
+    <div id="tour-modal" class="hidden fixed inset-0 z-50">
+      <div id="tour-backdrop" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-[2px] transition-opacity"></div>
+
+      <div id="tour-spotlight" class="hidden fixed z-[51] rounded-2xl border-[3px] border-urg-sky pointer-events-none transition-all duration-300 ease-out tour-spotlight-active">
+        <div id="tour-tap-badge" class="absolute -bottom-8 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-urg-blue text-white text-[10px] font-extrabold tracking-wide shadow-lg whitespace-nowrap animate-tap-bounce">
+          <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-.672zM12 2.25V4.5m5.834.166l-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243l-1.59-1.59" />
+          </svg>
+          <span id="tour-tap-label">Toca aquí</span>
+        </div>
+      </div>
+
+      <div class="fixed inset-0 z-[51]" aria-hidden="true"></div>
+
+      <div id="tour-card-wrapper" class="fixed inset-x-0 z-[52] flex justify-center px-4 pointer-events-none transition-all duration-300">
+        <div id="tour-card" class="w-full max-w-sm bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border border-slate-100 pointer-events-auto animate-fade-up space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="tour-step-counter" class="px-2.5 py-1 rounded-full bg-urg-soft text-urg-blue text-[11px] font-extrabold tracking-wide">1 de 6</span>
+              <span id="tour-profile-badge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">Enfermería</span>
+            </div>
+            <button onclick="closeGuidedTour(true)" class="text-xs font-bold text-slate-400 hover:text-slate-600 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors">Omitir</button>
+          </div>
+
+          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="tour-progress-bar" class="h-full bg-urg-blue rounded-full transition-all duration-300" style="width: 17%"></div>
+          </div>
+
+          <div class="flex items-start gap-3 pt-0.5">
+            <div id="tour-icon-box" class="w-11 h-11 rounded-2xl bg-urg-soft text-urg-blue flex items-center justify-center shadow-sm shrink-0 mt-0.5"></div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <h3 id="tour-title" class="text-base font-extrabold text-urg-ink leading-snug">Bienvenid@ a Urgencias ASNC</h3>
+              <p id="tour-description" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div id="tour-tip-box" class="p-2.5 rounded-2xl bg-urg-bg border border-urg-sky/60 text-left flex items-start gap-2">
+            <span class="w-4 h-4 rounded-full bg-urg-sky/50 text-urg-dark flex items-center justify-center text-[10px] font-extrabold shrink-0 mt-0.5">i</span>
+            <p id="tour-tip-text" class="text-[11px] text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <div id="tour-dots" class="flex items-center justify-center gap-1.5"></div>
+
+          <div class="flex items-center gap-2 pt-0.5">
+            <button id="tour-prev-btn" onclick="prevTourStep()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition-colors">Anterior</button>
+            <button id="tour-next-btn" onclick="nextTourStep()" class="flex-1 py-2.5 rounded-xl bg-urg-blue text-white text-xs font-bold hover:bg-urg-dark transition-colors shadow-sm">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-urg-ink text-white text-xs font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]">
+      <span class="w-2 h-2 rounded-full bg-urg-sky shrink-0"></span>
+      <span id="toast-message">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LÓGICA DE LA APLICACIÓN PWA URGENCIAS ASNC
+       ========================================================= -->
+  <script>
+    /**
+     * Logotipo SVG corporativo Urgencias ASNC (misma cuadrícula 4x4 en azul + aro exterior)
+     */
+    function createUrgLogoSVG() {
+      const circles = [
+        [0, 1], [0, 2],
+        [1, 0], [1, 2], [1, 3],
+        [2, 3],
+        [3, 2]
+      ];
+      const squares = [
+        [1, 1],
+        [2, 0], [2, 1], [2, 2],
+        [3, 1]
+      ];
+
+      const offset = 16;
+      const cell = 16;
+      const size = 13.5;
+      let shapes = `<circle cx="48" cy="48" r="44" fill="#FFFFFF" stroke="#0C52C6" stroke-width="5.5" />`;
+
+      circles.forEach(([r, c]) => {
+        const cx = offset + c * cell + cell / 2;
+        const cy = offset + r * cell + cell / 2;
+        shapes += `<circle cx="${cx}" cy="${cy}" r="${size / 2}" fill="#0C52C6" />`;
+      });
+      squares.forEach(([r, c]) => {
+        const x = offset + c * cell + (cell - size) / 2;
+        const y = offset + r * cell + (cell - size) / 2;
+        shapes += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="1.2" fill="#9AC2F9" />`;
+      });
+
+      return `<svg viewBox="0 0 96 96" class="w-full h-full" aria-label="Logotipo Urgencias Área Sanitaria Norte de Córdoba">${shapes}</svg>`;
+    }
+
+    /**
+     * Enlaces CSV en vivo de Google Sheets ("URG App Plan Acogida")
+     * Pega el enlace CSV de la pestaña "Configuración" en LIVE_SHEETS_CONFIG_URL cuando la publiques.
+     */
+    const LIVE_SHEETS_CONTENIDOS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR--qjiWWbCE-lWC5btX6CckFB1htD8GPIa91nPlZBSMmFAmJFOhutEaZwevYInCNKzL9PWRsBlnjCI/pub?gid=0&single=true&output=csv';
+const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR--qjiWWbCE-lWC5btX6CckFB1htD8GPIa91nPlZBSMmFAmJFOhutEaZwevYInCNKzL9PWRsBlnjCI/pub?gid=1700712196&single=true&output=csv';
+    /**
+     * 4 enlaces reales de las Planillas Urgencias 2026
+     */
+    const PLANILLAS_2026 = [
+      {
+        id: 'enf-presente',
+        bloque: 'Enfermería',
+        profile: 'Enfermería',
+        shortLabel: 'Enfermería · Actual',
+        title: 'ENFERMERÍA URGENCIAS (Mes Presente)',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7r3SW61FBwHQH99ofAn6hPsud3amfiSe-9EhTHc3O7Rue3ON7CmXMko332abv3gJ1KlJCXcHS5xug/pubhtml?gid=1238216149&single=true&range=B2:AL55'
+      },
+      {
+        id: 'enf-proximo',
+        bloque: 'Enfermería',
+        profile: 'Enfermería',
+        shortLabel: 'Enfermería · Próximo',
+        title: 'ENFERMERÍA URGENCIAS (Mes Próximo)',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7r3SW61FBwHQH99ofAn6hPsud3amfiSe-9EhTHc3O7Rue3ON7CmXMko332abv3gJ1KlJCXcHS5xug/pubhtml?gid=662317616&single=true&range=B2:AK53'
+      },
+      {
+        id: 'tcae-presente',
+        bloque: 'TCAE',
+        profile: 'TCAE',
+        shortLabel: 'TCAEs · Actual',
+        title: 'TCAEs URGENCIAS (Mes Presente)',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7r3SW61FBwHQH99ofAn6hPsud3amfiSe-9EhTHc3O7Rue3ON7CmXMko332abv3gJ1KlJCXcHS5xug/pubhtml?gid=1238216149&single=true&range=B59:AL100'
+      },
+      {
+        id: 'tcae-proximo',
+        bloque: 'TCAE',
+        profile: 'TCAE',
+        shortLabel: 'TCAEs · Próximo',
+        title: 'TCAEs URGENCIAS (Mes Próximo)',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7r3SW61FBwHQH99ofAn6hPsud3amfiSe-9EhTHc3O7Rue3ON7CmXMko332abv3gJ1KlJCXcHS5xug/pubhtml?gid=662317616&single=true&range=B57:AK103'
+      }
+    ];
+
+    /**
+     * Catálogo de respaldo integrado con tus recursos actuales de Urgencias
+     */
+    const DEFAULT_RESOURCES = [
+      {
+        id: 'urg-bienvenida-presentacion',
+        bloque: 'Bienvenida',
+        etiqueta: 'Bienvenida',
+        titulo: 'Presentación del Servicio de Urgencias Hospitalarias',
+        descripcion: 'Información general de la unidad de Urgencias.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1hqxe_1yLPEIn_cGidQDWWJkDOOWa0lH1/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-enf-planillas-video',
+        bloque: 'Enfermería',
+        etiqueta: 'Planillas',
+        titulo: 'Funcionamiento de Planillas Urgencias',
+        descripcion: 'Descripción de la gestión de planillas.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1FUOhycg06_1CTaEP-ME-9oJI4jXrmBz3/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-enf-planillas-2026',
+        bloque: 'Enfermería',
+        etiqueta: 'Planillas',
+        titulo: 'Planillas Enfermería Urgencias 2026',
+        descripcion: 'Turnos del mes actual y próximo de Enfermería (acceso con contraseña).',
+        tipo: 'Planillas',
+        url: PLANILLAS_2026[0].url,
+        protegido: true,
+        activo: true,
+        orden: 2
+      },
+      {
+        id: 'urg-enf-orientacion',
+        bloque: 'Enfermería',
+        etiqueta: 'Gestión de RRHH',
+        titulo: 'Guía de orientación rápida a Urgencias',
+        descripcion: 'Videotutorial de información de distribución de responsabilidades del personal de Enfermería y TCAEs.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1ZRHOyY9RbzX9sW-ZDdjg91q3uobRSsfZ/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 4
+      },
+      {
+        id: 'urg-enf-diraya',
+        bloque: 'Enfermería',
+        etiqueta: 'Aplicaciones',
+        titulo: 'Diraya Urgencias Hospital',
+        descripcion: 'Introducción a Diraya Urgencias Especializada.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1DxKCmhXZvHbHC8CgdQ8jy9L-tz7Pg-09/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-enf-farmacia',
+        bloque: 'Enfermería',
+        etiqueta: 'Aplicaciones',
+        titulo: 'Módulo de Administración Farmacia',
+        descripcion: 'Guía del módulo de administración de medicación y farmacia.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1Edg0M-pjQCUto5OO9BsswmKd0gZfu8H7/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 2
+      },
+      {
+        id: 'urg-enf-apd',
+        bloque: 'Enfermería',
+        etiqueta: 'Equipos',
+        titulo: 'Dispensador de fármacos Urgencias',
+        descripcion: 'Descripción del funcionamiento del dispensador de Fármacos APD.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1wan6cYWD-KSYFDsh6TyR-QrYNAa-Ilgs/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-enf-ecg',
+        bloque: 'Enfermería',
+        etiqueta: 'Equipos',
+        titulo: 'Electrocardiógrafo',
+        descripcion: 'Descripción del funcionamiento del electrocardiógrafo ZONECARE iMAC 120.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1GyI3cLNNWrwiTmEDAEOiOdfXXOyULqPb/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 2
+      },
+      {
+        id: 'urg-enf-comunicacion',
+        bloque: 'Enfermería',
+        etiqueta: 'Comunicación',
+        titulo: 'Funcionamiento de Grupos de Comunicación',
+        descripcion: 'Descripción de la comunicación interna.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1F9xKymTQjm0VD82ojA6ybfOO32UsaCvr/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-enf-medicacion',
+        bloque: 'Enfermería',
+        etiqueta: 'Seguridad',
+        titulo: 'Medicación',
+        descripcion: 'Protocolo de preparación de Medicación.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1D6OKtE3U3KdpVJWPdiPiClBUpMm-Ph8W/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-enf-notificasp',
+        bloque: 'Enfermería',
+        etiqueta: 'Seguridad',
+        titulo: 'NotificASP. Incidentes de Seguridad',
+        descripcion: 'Registro de incidentes de seguridad.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1dfh8v19V0EjdiEZnaHuoK7YI6F7VPlEz/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 2
+      },
+      {
+        id: 'urg-enf-vacunas',
+        bloque: 'Enfermería',
+        etiqueta: 'Seguridad',
+        titulo: 'Registro de Vacunas',
+        descripcion: 'Registro en Módulo de Vacunas.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1k0KsDBy9lpcE4W0Ld-xkv4E-Hj3X00cK/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 3
+      },
+      {
+        id: 'urg-enf-vg',
+        bloque: 'Enfermería',
+        etiqueta: 'Seguridad',
+        titulo: 'Detección de Violencia de Género',
+        descripcion: 'Videotutorial de sensibilización ante la Violencia de Género.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1jfcJhlf_FET7r87Sd5_FH65zvJrFKDdN/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 4
+      },
+      {
+        id: 'urg-tcae-orientacion',
+        bloque: 'TCAE',
+        etiqueta: 'Gestión de RRHH',
+        titulo: 'Guía de orientación rápida a Urgencias',
+        descripcion: 'Videotutorial de información de distribución de responsabilidades del personal de Enfermería y TCAEs.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1ZRHOyY9RbzX9sW-ZDdjg91q3uobRSsfZ/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-tcae-planillas-2026',
+        bloque: 'TCAE',
+        etiqueta: 'Planillas',
+        titulo: 'Planillas TCAEs Urgencias 2026',
+        descripcion: 'Turnos del mes actual y próximo de TCAEs (acceso con contraseña).',
+        tipo: 'Planillas',
+        url: PLANILLAS_2026[2].url,
+        protegido: true,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-tcae-lenceria',
+        bloque: 'TCAE',
+        etiqueta: 'Aplicaciones',
+        titulo: 'Pedido de Lencería HCVP',
+        descripcion: 'Procedimiento para la gestión y solicitud de lencería en el hospital.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1ES265xtsAyoN_G2KMy29HxfIAbjHLs0o/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-tcae-limpieza',
+        bloque: 'TCAE',
+        etiqueta: 'Aplicaciones',
+        titulo: 'Solicitud de Limpieza HCVP',
+        descripcion: 'Protocolo de aviso y solicitud de limpieza en boxes y zonas de Urgencias.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1p1XYLVRZnC1PzEWGWHVuHvKmPcZZxLHj/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 2
+      },
+      {
+        id: 'urg-tcae-ecg',
+        bloque: 'TCAE',
+        etiqueta: 'Equipos',
+        titulo: 'Electrocardiógrafo',
+        descripcion: 'Descripción del funcionamiento del electrocardiógrafo ZONECARE iMAC 120.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1GyI3cLNNWrwiTmEDAEOiOdfXXOyULqPb/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-tcae-gasometro',
+        bloque: 'TCAE',
+        etiqueta: 'Equipos',
+        titulo: 'Gasómetro',
+        descripcion: 'Descripción del funcionamiento del Gasómetro.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1L05eZrZ65fSHpfPNyAPvQ54yLdh-SyeK/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 2
+      },
+      {
+        id: 'urg-tcae-comunicacion',
+        bloque: 'TCAE',
+        etiqueta: 'Comunicación',
+        titulo: 'Funcionamiento de Grupos de Comunicación',
+        descripcion: 'Descripción de la comunicación interna.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1F9xKymTQjm0VD82ojA6ybfOO32UsaCvr/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 1
+      },
+      {
+        id: 'urg-tcae-notificasp',
+        bloque: 'TCAE',
+        etiqueta: 'Seguridad',
+        titulo: 'NotificASP. Incidentes de Seguridad',
+        descripcion: 'Registro de incidentes de seguridad.',
+        tipo: 'Vídeo',
+        url: 'https://drive.google.com/file/d/1dfh8v19V0EjdiEZnaHuoK7YI6F7VPlEz/view?usp=sharing',
+        protegido: false,
+        activo: true,
+        orden: 2
+      }
+    ];
+
+    /**
+     * Persistencia aislada con prefijo exclusivo urgencias_asnc_
+     */
+    const STORAGE_KEYS = {
+      profile: 'urgencias_asnc_profile',
+      resources: 'urgencias_asnc_resources_v1',
+      planillas: 'urgencias_asnc_planillas_v1',
+      password: 'urgencias_asnc_password',
+      unlocked: 'urgencias_asnc_unlocked',
+      sheetsUrl: 'urgencias_asnc_sheets_url',
+      noticeDismissed: 'urgencias_asnc_notice_dismissed',
+      viewedTags: 'urgencias_asnc_viewed_tags_v1',
+      viewedResources: 'urgencias_asnc_viewed_resources_v1',
+      tagOrder: 'urgencias_asnc_tag_order_v1'
+    };
+
+    let activePlanillas = loadInitialPlanillas();
+    let currentViewerPlanillas = activePlanillas;
+
+    function loadInitialPlanillas() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.planillas);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (err) {}
+      return PLANILLAS_2026.map(p => ({ ...p }));
+    }
+
+    function persistPlanillas() {
+      try { localStorage.setItem(STORAGE_KEYS.planillas, JSON.stringify(activePlanillas)); } catch (err) {}
+    }
+
+    function loadInitialResources() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.resources);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (err) {}
+      return DEFAULT_RESOURCES.map(item => ({ ...item }));
+    }
+
+    function persistResources() {
+      try { localStorage.setItem(STORAGE_KEYS.resources, JSON.stringify(state.resources)); } catch (err) {}
+    }
+
+    function loadJsonStorage(key, fallback) {
+      try {
+        const saved = localStorage.getItem(key);
+        return saved ? JSON.parse(saved) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    const state = {
+      profile: localStorage.getItem(STORAGE_KEYS.profile) || null,
+      activeBlock: 'Bienvenida',
+      activeTag: 'Todas',
+      searchQuery: '',
+      resources: loadInitialResources(),
+      unitPassword: localStorage.getItem(STORAGE_KEYS.password) || 'URG2026',
+      sessionUnlocked: sessionStorage.getItem(STORAGE_KEYS.unlocked) === 'true',
+      pendingResource: null,
+      usingLiveSheets: false,
+      sheetsUrl: localStorage.getItem(STORAGE_KEYS.sheetsUrl) || LIVE_SHEETS_CONTENIDOS_URL,
+      noticeDismissed: localStorage.getItem(STORAGE_KEYS.noticeDismissed) === 'true',
+      settingsTab: 'crud',
+      deleteConfirmId: null,
+      viewedTags: loadJsonStorage(STORAGE_KEYS.viewedTags, {}),
+      viewedResources: loadJsonStorage(STORAGE_KEYS.viewedResources, []),
+      tagOrder: loadJsonStorage(STORAGE_KEYS.tagOrder, [])
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const svgLogo = createUrgLogoSVG();
+        const welcomeLogo = document.getElementById('welcome-logo-container');
+        const headerLogo = document.getElementById('header-logo-container');
+        if (welcomeLogo) welcomeLogo.innerHTML = svgLogo;
+        if (headerLogo) headerLogo.innerHTML = svgLogo;
+
+        const viewerIframe = document.getElementById('viewer-iframe');
+        if (viewerIframe) {
+          viewerIframe.addEventListener('load', () => {
+            if (viewerIframe.getAttribute('src') !== 'about:blank') hideViewerLoader();
+          });
+        }
+
+        const sheetsInput = document.getElementById('sheets-csv-input');
+        if (sheetsInput) sheetsInput.value = state.sheetsUrl;
+        const passInput = document.getElementById('admin-pass-input');
+        if (passInput) passInput.value = state.unitPassword;
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') {
+          const gearBtn = document.getElementById('admin-gear-btn');
+          if (gearBtn) gearBtn.classList.remove('hidden');
+        }
+
+        if (state.noticeDismissed) {
+          const banner = document.getElementById('notice-banner');
+          if (banner) banner.classList.add('hidden');
+        }
+
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value.trim();
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !state.searchQuery);
+            renderResources();
+          });
+          searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleSearchBar(false);
+          });
+        }
+
+        initInstallPrompt();
+        registerPwaServiceWorker();
+        updateSettingsStatusUI();
+
+        if (state.profile) {
+          showMainApp();
+        } else {
+          document.getElementById('profile-screen').classList.remove('hidden');
+          document.getElementById('main-app').classList.add('hidden');
+        }
+
+        syncLiveGoogleSheets(true);
+      } catch (err) {
+        console.error('Error al inicializar Urgencias ASNC:', err);
+      }
+    });
+
+    function selectProfile(profile) {
+      state.profile = profile;
+      localStorage.setItem(STORAGE_KEYS.profile, profile);
+      state.activeBlock = 'Bienvenida';
+      state.activeTag = 'Todas';
+      showMainApp();
+    }
+
+    function openProfileSwitcher() {
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('profile-screen').classList.remove('hidden');
+    }
+
+    function showMainApp() {
+      document.getElementById('profile-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      updateBlockTabsUI();
+      renderCategoryProgress();
+      renderTagFilters();
+      renderResources();
+      maybeAutoStartTour();
+    }
+
+    function switchBlock(block) {
+      state.activeBlock = block;
+      state.activeTag = 'Todas';
+      updateBlockTabsUI();
+      renderCategoryProgress();
+      renderTagFilters();
+      renderResources();
+    }
+
+    function updateBlockTabsUI() {
+      const roleLabel = state.profile === 'TCAE' ? 'TCAEs' : 'Enfermería';
+      const headerProfile = document.getElementById('header-profile-label');
+      const tabPerfilText = document.getElementById('tab-perfil-text');
+      if (headerProfile) headerProfile.textContent = roleLabel;
+      if (tabPerfilText) tabPerfilText.textContent = roleLabel;
+
+      const tabBienvenida = document.getElementById('tab-bienvenida');
+      const tabPerfil = document.getElementById('tab-perfil');
+      const activeClasses = 'py-3 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-urg-blue text-white shadow-sm';
+      const inactiveClasses = 'py-3 px-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-slate-500 hover:bg-urg-bg hover:text-urg-ink';
+
+      if (tabBienvenida && tabPerfil) {
+        tabBienvenida.className = state.activeBlock === 'Bienvenida' ? activeClasses : inactiveClasses;
+        tabPerfil.className = state.activeBlock === 'Bienvenida' ? inactiveClasses : activeClasses;
+      }
+    }
+
+    function toggleSearchBar(forceState) {
+      const container = document.getElementById('search-bar-container');
+      const btn = document.getElementById('search-toggle-btn');
+      const input = document.getElementById('search-input');
+      if (!container || !btn) return;
+
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : container.classList.contains('hidden');
+      if (shouldOpen) {
+        container.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.classList.remove('bg-slate-100', 'text-slate-600');
+        btn.classList.add('bg-urg-blue', 'text-white');
+        if (input) setTimeout(() => input.focus(), 60);
+      } else {
+        container.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.classList.add('bg-slate-100', 'text-slate-600');
+        btn.classList.remove('bg-urg-blue', 'text-white');
+        if (state.searchQuery) clearSearch();
+      }
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      const input = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderResources();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      state.activeTag = 'Todas';
+      renderCategoryProgress();
+      renderTagFilters();
+      renderResources();
+    }
+
+    /**
+     * Progreso de recursos y etiquetas vistos
+     */
+    function getResourceTrackKey(resource) {
+      if (!resource) return '';
+      if (resource.tipo === 'Planillas') return `planillas::${resource.bloque || 'general'}`;
+      return resource.id || `${resource.bloque}::${resource.titulo}`;
+    }
+
+    function isProfessionalBlock(block) {
+      return block === 'Enfermería' || block === 'TCAE';
+    }
+
+    function isTagViewed(block, tag) {
+      if (!isProfessionalBlock(block) || !tag || tag === 'Todas') return false;
+      const list = state.viewedTags[block];
+      return Array.isArray(list) && list.includes(tag);
+    }
+
+    function markTagAsViewed(block, tag) {
+      if (!isProfessionalBlock(block) || !tag || tag === 'Todas') return;
+      if (!Array.isArray(state.viewedTags[block])) state.viewedTags[block] = [];
+      if (!state.viewedTags[block].includes(tag)) {
+        state.viewedTags[block].push(tag);
+        try { localStorage.setItem(STORAGE_KEYS.viewedTags, JSON.stringify(state.viewedTags)); } catch (err) {}
+      }
+    }
+
+    function isResourceViewed(resource) {
+      const key = getResourceTrackKey(resource);
+      return key ? state.viewedResources.includes(key) : false;
+    }
+
+    function markResourceAsViewed(resource) {
+      if (!resource || !isProfessionalBlock(resource.bloque)) return;
+      const key = getResourceTrackKey(resource);
+      if (key && !state.viewedResources.includes(key)) {
+        state.viewedResources.push(key);
+        try { localStorage.setItem(STORAGE_KEYS.viewedResources, JSON.stringify(state.viewedResources)); } catch (err) {}
+      }
+      if (resource.etiqueta) markTagAsViewed(resource.bloque, resource.etiqueta);
+      renderCategoryProgress();
+      renderTagFilters();
+      renderResources();
+    }
+
+    function renderCategoryProgress() {
+      const card = document.getElementById('category-progress-card');
+      const titleEl = document.getElementById('category-progress-title');
+      const summaryEl = document.getElementById('category-progress-summary');
+      const barEl = document.getElementById('category-progress-bar');
+      if (!card || !titleEl || !summaryEl || !barEl) return;
+
+      if (!isProfessionalBlock(state.activeBlock)) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      const blockResources = state.resources.filter(r => r.activo !== false && r.bloque === state.activeBlock);
+      const total = blockResources.length;
+      if (total === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      const viewedCount = blockResources.filter(r => isResourceViewed(r)).length;
+      const pendingCount = Math.max(0, total - viewedCount);
+      const pct = Math.round((viewedCount / total) * 100);
+      const roleName = state.activeBlock === 'TCAE' ? 'TCAEs' : state.activeBlock;
+
+      card.classList.remove('hidden');
+      titleEl.textContent = `Progreso ${roleName}`;
+      if (pendingCount === 0) {
+        summaryEl.textContent = `${viewedCount}/${total} recursos · ¡Completado!`;
+      } else {
+        const vistosTxt = viewedCount === 1 ? 'recurso visto' : 'recursos vistos';
+        const pendTxt = pendingCount === 1 ? 'pendiente' : 'pendientes';
+        summaryEl.textContent = `${viewedCount} ${vistosTxt} · ${pendingCount} ${pendTxt}`;
+      }
+      barEl.style.width = `${pct}%`;
+    }
+
+    function getOrderedTagsForBlock(block) {
+      const blockResources = state.resources
+        .filter(r => r.activo !== false && r.bloque === block && r.etiqueta)
+        .sort((a, b) => (a.orden || 999) - (b.orden || 999));
+
+      const tagFirstIndex = new Map();
+      blockResources.forEach((res, idx) => {
+        const tag = String(res.etiqueta).trim();
+        if (tag && !tagFirstIndex.has(tag)) tagFirstIndex.set(tag, idx);
+      });
+
+      const uniqueTags = Array.from(tagFirstIndex.keys());
+      const customOrder = Array.isArray(state.tagOrder) ? state.tagOrder.map(t => t.toLowerCase()) : [];
+
+      uniqueTags.sort((a, b) => {
+        const idxA = customOrder.indexOf(a.toLowerCase());
+        const idxB = customOrder.indexOf(b.toLowerCase());
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+        return (tagFirstIndex.get(a) ?? 999) - (tagFirstIndex.get(b) ?? 999);
+      });
+
+      return uniqueTags;
+    }
+
+    function renderTagFilters() {
+      const container = document.getElementById('tag-filters');
+      if (!container) return;
+
+      const tags = getOrderedTagsForBlock(state.activeBlock);
+      const allTags = ['Todas', ...tags];
+      if (!allTags.includes(state.activeTag)) state.activeTag = 'Todas';
+
+      container.innerHTML = allTags.map(tag => {
+        const isActive = state.activeTag === tag;
+        const viewed = isTagViewed(state.activeBlock, tag);
+        const baseClasses = isActive
+          ? 'bg-urg-blue text-white border-urg-blue shadow-sm'
+          : 'bg-white text-slate-600 border-slate-200 hover:border-urg-blue/50 hover:text-urg-blue';
+
+        const tickHtml = viewed
+          ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-urg-soft text-urg-blue'} shrink-0" title="Sección consultada">
+               <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+               </svg>
+             </span>`
+          : '';
+
+        return `
+          <button type="button" onclick="selectTagFilter('${escapeJs(tag)}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-bold whitespace-nowrap transition-all active:scale-95 ${baseClasses}">
+            <span>${escapeHtml(tag)}</span>
+            ${tickHtml}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTagFilter(tag) {
+      state.activeTag = tag;
+      if (isProfessionalBlock(state.activeBlock) && tag !== 'Todas') {
+        markTagAsViewed(state.activeBlock, tag);
+      }
+      renderTagFilters();
+      renderResources();
+    }
+
+    function renderResources() {
+      const listEl = document.getElementById('resources-list');
+      const emptyEl = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+      const headingEl = document.getElementById('section-heading');
+      if (!listEl || !emptyEl || !countEl || !headingEl) return;
+
+      const query = state.searchQuery.toLowerCase();
+      let filtered = [];
+
+      if (query) {
+        headingEl.textContent = `Resultados para "${state.searchQuery}"`;
+        filtered = state.resources.filter(r => {
+          if (r.activo === false) return false;
+          if (r.bloque !== 'Bienvenida' && r.bloque !== state.profile) return false;
+          const haystack = `${r.titulo} ${r.descripcion || ''} ${r.etiqueta || ''} ${r.bloque || ''}`.toLowerCase();
+          return haystack.includes(query);
+        });
+      } else {
+        const blockName = state.activeBlock === 'Bienvenida'
+          ? 'General / Bienvenida'
+          : (state.activeBlock === 'TCAE' ? 'TCAEs' : state.activeBlock);
+        headingEl.textContent = state.activeTag === 'Todas'
+          ? `Recursos · ${blockName}`
+          : `${blockName} · ${state.activeTag}`;
+
+        filtered = state.resources.filter(r => {
+          if (r.activo === false) return false;
+          if (r.bloque !== state.activeBlock) return false;
+          if (state.activeTag !== 'Todas' && r.etiqueta !== state.activeTag) return false;
+          return true;
+        });
+      }
+
+      filtered.sort((a, b) => (a.orden || 999) - (b.orden || 999));
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'recurso' : 'recursos'}`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map(res => createResourceCardHtml(res)).join('');
+    }
+
+    function getResourceTypeMeta(tipo) {
+      const normalized = String(tipo || 'Drive').toLowerCase();
+      if (normalized.includes('planilla')) {
+        return {
+          label: 'Planillas',
+          bg: 'bg-amber-50 text-amber-700',
+          iconBg: 'bg-amber-50 text-amber-600',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>`
+        };
+      }
+      if (normalized.includes('vídeo') || normalized.includes('video')) {
+        return {
+          label: 'Vídeo',
+          bg: 'bg-rose-50 text-rose-700',
+          iconBg: 'bg-rose-50 text-rose-600',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" /></svg>`
+        };
+      }
+      if (normalized.includes('enlace') || normalized.includes('web')) {
+        return {
+          label: 'Enlace',
+          bg: 'bg-sky-50 text-sky-700',
+          iconBg: 'bg-sky-50 text-sky-600',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" /></svg>`
+        };
+      }
+      return {
+        label: normalized === 'pdf' ? 'PDF' : 'Drive',
+        bg: 'bg-urg-soft text-urg-dark',
+        iconBg: 'bg-urg-soft text-urg-blue',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>`
+      };
+    }
+
+    function createResourceCardHtml(res) {
+      const meta = getResourceTypeMeta(res.tipo);
+      const isPlanilla = res.tipo === 'Planillas';
+      const viewed = isProfessionalBlock(res.bloque) && isResourceViewed(res);
+
+      const lockBadge = res.protegido
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">
+             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+             </svg>
+             ${state.sessionUnlocked ? 'Desbloqueado' : 'Protegido'}
+           </span>`
+        : '';
+
+      const viewedBadge = viewed
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-urg-soft text-urg-blue text-[10px] font-bold">
+             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+             </svg>
+             Visto
+           </span>`
+        : '';
+
+      return `
+        <button type="button"
+          ${isPlanilla ? 'data-tour-planillas="true"' : ''}
+          onclick="openResource('${escapeJs(res.id)}')"
+          class="w-full text-left p-4 rounded-2xl bg-white border ${isPlanilla ? 'border-amber-200/90' : 'border-slate-200/80'} hover:border-urg-blue active:scale-[0.99] transition-all shadow-card flex items-start gap-3.5 group">
+          <div class="w-11 h-11 rounded-2xl ${meta.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            ${meta.icon}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide ${meta.bg}">
+                ${escapeHtml(meta.label)}
+              </span>
+              ${res.etiqueta ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-semibold">${escapeHtml(res.etiqueta)}</span>` : ''}
+              ${lockBadge}
+              ${viewedBadge}
+            </div>
+            <h3 class="text-sm font-bold text-urg-ink group-hover:text-urg-blue transition-colors leading-snug">
+              ${escapeHtml(res.titulo)}
+            </h3>
+            ${res.descripcion ? `<p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">${escapeHtml(res.descripcion)}</p>` : ''}
+          </div>
+          <svg class="w-4 h-4 text-slate-300 group-hover:text-urg-blue transition-colors shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      `;
+    }
+
+    /**
+     * Apertura de recursos y control de contraseña
+     */
+    function openResource(id) {
+      const resource = state.resources.find(r => r.id === id);
+      if (!resource) return;
+
+      if (resource.protegido && !state.sessionUnlocked) {
+        state.pendingResource = resource;
+        openPasswordModal(resource);
+        return;
+      }
+
+      launchResourceViewer(resource);
+    }
+
+    function launchResourceViewer(resource) {
+      markResourceAsViewed(resource);
+      if (resource.tipo === 'Planillas') {
+        openPlanillasViewer(resource);
+      } else {
+        openDocumentViewer(resource);
+      }
+    }
+
+    function openPasswordModal(resource) {
+      const modal = document.getElementById('password-modal');
+      const input = document.getElementById('password-input');
+      const errEl = document.getElementById('password-error');
+      const titleEl = document.getElementById('password-resource-title');
+
+      if (titleEl && resource) {
+        titleEl.textContent = `Introduce la contraseña de la unidad para acceder a "${resource.titulo}". Una vez desbloqueado, permanecerá abierto durante toda la sesión.`;
+      }
+      if (errEl) errEl.classList.add('hidden');
+      if (input) input.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => { if (input) input.focus(); }, 80);
+    }
+
+    function closePasswordModal() {
+      const modal = document.getElementById('password-modal');
+      if (modal) modal.classList.add('hidden');
+      state.pendingResource = null;
+    }
+
+    function submitPassword(event) {
+      event.preventDefault();
+      const input = document.getElementById('password-input');
+      const errEl = document.getElementById('password-error');
+      const entered = (input ? input.value : '').trim();
+
+      if (entered.toLowerCase() === String(state.unitPassword || 'URG2026').trim().toLowerCase()) {
+        state.sessionUnlocked = true;
+        sessionStorage.setItem(STORAGE_KEYS.unlocked, 'true');
+        const target = state.pendingResource;
+        closePasswordModal();
+        renderResources();
+        showToast('Acceso desbloqueado para esta sesión');
+        if (target) launchResourceViewer(target);
+      } else {
+        if (errEl) errEl.classList.remove('hidden');
+        if (input) { input.select(); input.focus(); }
+      }
+    }
+
+    function extractDriveFileId(url) {
+      if (!url) return null;
+      const match = String(url).match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+                    String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return match ? match[1] : null;
+    }
+
+    function getEmbedUrl(url) {
+      const driveId = extractDriveFileId(url);
+      if (driveId) return `https://drive.google.com/file/d/${driveId}/preview`;
+      return url || 'about:blank';
+    }
+
+    function getPlanillaViewerUrl(rawUrl) {
+      if (!rawUrl) return 'about:blank';
+      if (rawUrl.includes('Planillas-urg.html')) return rawUrl;
+      if (rawUrl.includes('docs.google.com/spreadsheets/')) {
+        return `./Planillas-urg.html?src=${encodeURIComponent(rawUrl)}`;
+      }
+      return rawUrl;
+    }
+
+    function showViewerLoader() {
+      const loader = document.getElementById('viewer-loader');
+      if (loader) loader.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function hideViewerLoader() {
+      const loader = document.getElementById('viewer-loader');
+      if (loader) loader.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function openDocumentViewer(resource) {
+      const modal = document.getElementById('viewer-modal');
+      const iframe = document.getElementById('viewer-iframe');
+      const titleEl = document.getElementById('viewer-title');
+      const badgeEl = document.getElementById('viewer-type-badge');
+      const extBtn = document.getElementById('viewer-external-btn');
+      const planillasBar = document.getElementById('planillas-selector-bar');
+
+      if (planillasBar) planillasBar.classList.add('hidden');
+      if (titleEl) titleEl.textContent = resource.titulo || 'Documento';
+      if (badgeEl) badgeEl.textContent = resource.tipo || 'Google Drive';
+      if (extBtn) extBtn.href = resource.url || '#';
+
+      showViewerLoader();
+      if (iframe) iframe.src = getEmbedUrl(resource.url);
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function openPlanillasViewer(resource) {
+      const modal = document.getElementById('viewer-modal');
+      const planillasBar = document.getElementById('planillas-selector-bar');
+      const badgeEl = document.getElementById('viewer-type-badge');
+
+      const blockPlanillas = activePlanillas.filter(p => p.bloque === resource.bloque);
+      currentViewerPlanillas = blockPlanillas.length > 0 ? blockPlanillas : activePlanillas;
+
+      if (badgeEl) badgeEl.textContent = 'Planillas Urgencias 2026';
+      if (planillasBar) planillasBar.classList.remove('hidden');
+      if (modal) modal.classList.remove('hidden');
+
+      let defaultIndex = 0;
+      if (state.profile && currentViewerPlanillas.length > 1) {
+        const idx = currentViewerPlanillas.findIndex(p => p.profile === state.profile);
+        if (idx !== -1) defaultIndex = idx;
+      }
+      selectPlanillaTab(defaultIndex);
+    }
+
+    function selectPlanillaTab(index) {
+      const planilla = currentViewerPlanillas[index] || currentViewerPlanillas[0];
+      if (!planilla) return;
+
+      const tabsContainer = document.getElementById('planillas-tabs');
+      const iframe = document.getElementById('viewer-iframe');
+      const titleEl = document.getElementById('viewer-title');
+      const extBtn = document.getElementById('viewer-external-btn');
+
+      if (titleEl) titleEl.textContent = planilla.title;
+      if (extBtn) extBtn.href = planilla.url;
+
+      if (tabsContainer) {
+        tabsContainer.className = currentViewerPlanillas.length <= 2
+          ? 'grid grid-cols-2 gap-1.5'
+          : 'grid grid-cols-2 sm:grid-cols-4 gap-1.5';
+        tabsContainer.innerHTML = currentViewerPlanillas.map((p, i) => `
+          <button type="button" onclick="selectPlanillaTab(${i})"
+            class="px-2.5 py-2 rounded-xl text-[11px] font-bold transition-all truncate ${i === index
+              ? 'bg-urg-blue text-white shadow-sm'
+              : 'bg-white text-slate-600 border border-slate-200 hover:border-urg-blue/50'}">
+            ${escapeHtml(p.shortLabel)}
+          </button>
+        `).join('');
+      }
+
+      showViewerLoader();
+      if (iframe) iframe.src = getPlanillaViewerUrl(planilla.url);
+    }
+
+    function closeViewerModal() {
+      const modal = document.getElementById('viewer-modal');
+      const iframe = document.getElementById('viewer-iframe');
+      if (modal) modal.classList.add('hidden');
+      if (iframe) iframe.src = 'about:blank';
+    }
+
+    /**
+     * Sincronización en vivo con Google Sheets
+     */
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let current = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { current += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { current += ch; }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(current); current = '';
+        } else if (ch === '\r' && next === '\n') {
+          row.push(current); rows.push(row); row = []; current = ''; i++;
+        } else if (ch === '\n' || ch === '\r') {
+          row.push(current); rows.push(row); row = []; current = '';
+        } else {
+          current += ch;
+        }
+      }
+      if (current.length > 0 || row.length > 0) { row.push(current); rows.push(row); }
+      return rows;
+    }
+
+    function normalizeHeader(str) {
+      return String(str || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function isTruthyCell(val) {
+      const s = normalizeHeader(val);
+      return s === 'si' || s === 'true' || s === '1' || s === 'yes' || s === 'x';
+    }
+
+    function buildShortPlanillaLabel(title, bloque) {
+      const lower = String(title || '').toLowerCase();
+      const isProximo = lower.includes('próximo') || lower.includes('proximo') || lower.includes('siguiente');
+      const isTcae = lower.includes('tcae') || bloque === 'TCAE';
+      return `${isTcae ? 'TCAEs' : 'Enfermería'} · ${isProximo ? 'Próximo' : 'Actual'}`;
+    }
+
+    function processLiveSheetResources(rawRows) {
+      if (!rawRows || rawRows.length < 2) return null;
+      const headers = rawRows[0].map(normalizeHeader);
+      const col = (name) => headers.findIndex(h => h === name || h.includes(name));
+
+      const idxBloque = col('bloque');
+      const idxEtiqueta = col('etiqueta');
+      const idxTitulo = col('titulo');
+      const idxDesc = col('descripcion');
+      const idxTipo = col('tipo');
+      const idxUrl = col('url');
+      const idxProt = col('protegido');
+      const idxActivo = col('activo');
+      const idxOrden = col('orden');
+
+      const parsedResources = [];
+      const extractedPlanillas = [];
+      const planillaCardByBlock = new Map();
+
+      for (let i = 1; i < rawRows.length; i++) {
+        const cols = rawRows[i];
+        if (!cols || cols.every(c => !String(c || '').trim())) continue;
+
+        const titulo = String(cols[idxTitulo] || '').trim();
+        if (!titulo) continue;
+
+        const activoRaw = idxActivo !== -1 ? String(cols[idxActivo] || '').trim() : 'Sí';
+        if (activoRaw && !isTruthyCell(activoRaw)) continue;
+
+        const bloque = String(cols[idxBloque] || 'Bienvenida').trim() || 'Bienvenida';
+        const etiqueta = String(cols[idxEtiqueta] || bloque).trim();
+        const descripcion = idxDesc !== -1 ? String(cols[idxDesc] || '').trim() : '';
+        const tipo = idxTipo !== -1 ? String(cols[idxTipo] || 'Drive').trim() : 'Drive';
+        const url = idxUrl !== -1 ? String(cols[idxUrl] || '').trim() : '';
+        const protegido = idxProt !== -1 ? isTruthyCell(cols[idxProt]) : false;
+        const orden = idxOrden !== -1 && cols[idxOrden] !== '' ? (Number(cols[idxOrden]) || i) : i;
+
+        if (normalizeHeader(tipo).includes('planilla')) {
+          const lower = titulo.toLowerCase();
+          const profile = lower.includes('tcae') || bloque === 'TCAE' ? 'TCAE' : 'Enfermería';
+          extractedPlanillas.push({
+            id: `planilla-${i}`,
+            bloque,
+            profile,
+            shortLabel: buildShortPlanillaLabel(titulo, bloque),
+            title: titulo,
+            url
+          });
+
+          if (!planillaCardByBlock.has(bloque)) {
+            const groupTitle = bloque === 'Enfermería'
+              ? 'Planillas Enfermería Urgencias 2026'
+              : (bloque === 'TCAE' ? 'Planillas TCAEs Urgencias 2026' : 'Planillas Urgencias 2026');
+            const card = {
+              id: `res-planillas-${normalizeHeader(bloque)}`,
+              bloque,
+              etiqueta: etiqueta || 'Planillas',
+              titulo: groupTitle,
+              descripcion: 'Turnos del mes actual y próximo (acceso con contraseña).',
+              tipo: 'Planillas',
+              url,
+              protegido: true,
+              activo: true,
+              orden
+            };
+            planillaCardByBlock.set(bloque, card);
+            parsedResources.push(card);
+          }
+          continue;
+        }
+
+        parsedResources.push({
+          id: `sheet-${i}-${normalizeHeader(titulo).slice(0, 18)}`,
+          bloque,
+          etiqueta,
+          titulo,
+          descripcion,
+          tipo,
+          url,
+          protegido,
+          activo: true,
+          orden
+        });
+      }
+
+      return { resources: parsedResources, planillas: extractedPlanillas };
+    }
+
+    async function syncConfigFromSheets() {
+      if (!LIVE_SHEETS_CONFIG_URL) return;
+      try {
+        const sep = LIVE_SHEETS_CONFIG_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${LIVE_SHEETS_CONFIG_URL}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const rows = parseCSV(await res.text());
+        if (!rows || rows.length < 2) return;
+
+        const configMap = {};
+        for (let i = 1; i < rows.length; i++) {
+          const key = normalizeHeader(rows[i][0]);
+          const val = String(rows[i][1] || '').trim();
+          if (key) configMap[key] = val;
+        }
+
+        if (configMap['clave_planillas']) {
+          state.unitPassword = configMap['clave_planillas'];
+          localStorage.setItem(STORAGE_KEYS.password, state.unitPassword);
+          const passInput = document.getElementById('admin-pass-input');
+          if (passInput) passInput.value = state.unitPassword;
+        }
+
+        if (configMap['orden_etiquetas']) {
+          state.tagOrder = configMap['orden_etiquetas'].split(',').map(s => s.trim()).filter(Boolean);
+          try { localStorage.setItem(STORAGE_KEYS.tagOrder, JSON.stringify(state.tagOrder)); } catch (err) {}
+        }
+
+        const banner = document.getElementById('notice-banner');
+        const noticeTitle = document.getElementById('notice-title');
+        const noticeText = document.getElementById('notice-text');
+        if ('aviso_titulo' in configMap && noticeTitle && configMap['aviso_titulo']) {
+          noticeTitle.textContent = configMap['aviso_titulo'];
+        }
+        if ('aviso_texto' in configMap && noticeText && banner) {
+          if (!configMap['aviso_texto']) {
+            banner.classList.add('hidden');
+          } else {
+            noticeText.textContent = configMap['aviso_texto'];
+            if (!state.noticeDismissed) banner.classList.remove('hidden');
+          }
+        }
+      } catch (err) {}
+    }
+
+    async function syncLiveGoogleSheets(silent) {
+      const url = state.sheetsUrl || LIVE_SHEETS_CONTENIDOS_URL;
+      if (!url) return false;
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const response = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const processed = processLiveSheetResources(parseCSV(await response.text()));
+        if (processed && processed.resources.length > 0) {
+          state.resources = processed.resources;
+          state.usingLiveSheets = true;
+          persistResources();
+
+          if (processed.planillas.length > 0) {
+            activePlanillas = processed.planillas;
+            persistPlanillas();
+          }
+
+          await syncConfigFromSheets();
+          updateSettingsStatusUI();
+          renderCategoryProgress();
+          renderTagFilters();
+          renderResources();
+          renderAdminResourcesList();
+          if (!silent) showToast(`Sincronizado: ${processed.resources.length} recursos cargados`);
+          return true;
+        }
+      } catch (err) {
+        if (!silent) showToast('No se pudo conectar con Google Sheets');
+      }
+      return false;
+    }
+
+    async function loadFromGoogleSheets() {
+      const input = document.getElementById('sheets-csv-input');
+      const feedback = document.getElementById('sheets-feedback');
+      const url = input ? input.value.trim() : '';
+
+      if (!url) {
+        if (feedback) {
+          feedback.textContent = 'Pega el enlace CSV publicado de Google Sheets.';
+          feedback.className = 'text-xs font-semibold mt-1 text-red-600';
+        }
+        return;
+      }
+
+      state.sheetsUrl = url;
+      localStorage.setItem(STORAGE_KEYS.sheetsUrl, url);
+      if (feedback) {
+        feedback.textContent = 'Conectando con Google Sheets...';
+        feedback.className = 'text-xs font-semibold mt-1 text-slate-500';
+      }
+
+      const ok = await syncLiveGoogleSheets(true);
+      if (feedback) {
+        feedback.textContent = ok
+          ? `¡Conectado! ${state.resources.length} recursos cargados en vivo.`
+          : 'Error al leer el CSV. Comprueba que la hoja esté publicada en la web como CSV.';
+        feedback.className = `text-xs font-semibold mt-1 ${ok ? 'text-urg-blue' : 'text-red-600'}`;
+      }
+    }
+
+    /**
+     * Tour guiado interactivo con foco (Spotlight)
+     */
+    const tourState = { active: false, stepIndex: 0, steps: [], previousBlock: null };
+
+    function findPlanillasBlock() {
+      const found = state.resources.find(r => r.activo !== false && r.tipo === 'Planillas' && r.bloque === state.profile) ||
+                    state.resources.find(r => r.activo !== false && r.tipo === 'Planillas');
+      return found ? found.bloque : state.profile;
+    }
+
+    function getTourStepsForProfile(profile) {
+      const roleLabel = profile === 'TCAE' ? 'TCAEs' : 'Enfermería';
+      const planillasBlock = findPlanillasBlock();
+      const exampleDocs = profile === 'TCAE'
+        ? 'planillas, lencería, limpieza, equipos y seguridad'
+        : 'planillas, Diraya Urgencias, dispensador APD, equipos y seguridad';
+
+      return [
+        {
+          title: `Bienvenid@ a Urgencias ASNC (${roleLabel})`,
+          description: `Esta app reúne en un solo lugar todo el Plan de Acogida del Servicio de Urgencias adaptado a tu perfil de ${roleLabel}.`,
+          tip: 'Te enseñamos en menos de 1 minuto dónde tocar para encontrarlo todo a la primera.',
+          targetSelector: null,
+          tapLabel: '',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21" /></svg>`
+        },
+        {
+          title: 'Alterna entre Bienvenida y tu Categoría',
+          description: `Aquí arriba puedes cambiar en un toque entre General / Bienvenida (presentación de la unidad) y tu pestaña de ${roleLabel}.`,
+          tip: `En ${roleLabel} encontrarás ${exampleDocs}.`,
+          targetSelector: '#block-tabs-container',
+          tapLabel: 'Cambia de bloque aquí',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>`
+        },
+        {
+          title: 'Controla tu progreso y lo pendiente',
+          description: `Dentro de ${roleLabel}, esta barra te muestra cuántos recursos has consultado ya y cuántos te quedan pendientes.`,
+          tip: 'Cada sección que revises marcará un tick (✓) junto a su etiqueta para que no pierdas el hilo.',
+          targetSelector: '#category-progress-card',
+          tapLabel: 'Tu progreso aquí',
+          beforeShow: () => { if (state.activeBlock !== profile) switchBlock(profile); },
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+        },
+        {
+          title: 'Buscador rápido en la lupa',
+          description: '¿Buscas un vídeo o protocolo concreto? Toca esta lupa en la cabecera para desplegar el buscador instantáneo.',
+          tip: 'Busca por palabra clave (por ejemplo: "Diraya", "planillas", "APD" o "NotificASP").',
+          targetSelector: '#search-toggle-btn',
+          tapLabel: 'Toca la lupa',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>`
+        },
+        {
+          title: 'Consulta las Planillas Urgencias 2026',
+          description: 'Tus cuadrantes de turnos del mes actual y del mes próximo están protegidos con la contraseña de la unidad.',
+          tip: 'Solo introducirás la contraseña una vez por sesión y podrás pellizcar con dos dedos para ampliar la planilla.',
+          targetSelector: '[data-tour-planillas="true"]',
+          tapLabel: 'Abre tus planillas',
+          beforeShow: () => {
+            if (state.activeBlock !== planillasBlock) switchBlock(planillasBlock);
+            if (state.activeTag !== 'Todas') selectTagFilter('Todas');
+          },
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75" /></svg>`
+        },
+        {
+          title: 'Instala la app o repite esta guía',
+          description: 'Desde la barra superior puedes instalar Urgencias ASNC en tu móvil, cambiar de perfil o volver a ver esta guía pulsando "?".',
+          tip: '¡Todo listo! Ya puedes empezar a explorar los recursos de Urgencias.',
+          targetSelector: '#header-actions',
+          tapLabel: 'Accesos rápidos',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5" /></svg>`
+        }
+      ];
+    }
+
+    function maybeAutoStartTour() {
+      if (!state.profile) return;
+      const seenKey = `urgencias_asnc_tour_seen_${state.profile}_v1`;
+      if (localStorage.getItem(seenKey) !== 'true') {
+        setTimeout(() => startGuidedTour(false), 450);
+      }
+    }
+
+    function startGuidedTour() {
+      if (!state.profile) return;
+      tourState.active = true;
+      tourState.stepIndex = 0;
+      tourState.previousBlock = state.activeBlock;
+      tourState.steps = getTourStepsForProfile(state.profile);
+      document.getElementById('tour-modal').classList.remove('hidden');
+      renderTourStep();
+    }
+
+    function renderTourStep() {
+      if (!tourState.active) return;
+      const step = tourState.steps[tourState.stepIndex];
+      if (!step) return;
+      if (typeof step.beforeShow === 'function') step.beforeShow();
+
+      const total = tourState.steps.length;
+      const num = tourState.stepIndex + 1;
+      const roleLabel = state.profile === 'TCAE' ? 'TCAEs' : 'Enfermería';
+
+      document.getElementById('tour-step-counter').textContent = `${num} de ${total}`;
+      document.getElementById('tour-profile-badge').textContent = roleLabel;
+      document.getElementById('tour-progress-bar').style.width = `${Math.round((num / total) * 100)}%`;
+      document.getElementById('tour-icon-box').innerHTML = step.icon;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-description').textContent = step.description;
+      document.getElementById('tour-tip-text').textContent = step.tip;
+
+      document.getElementById('tour-prev-btn').classList.toggle('hidden', tourState.stepIndex === 0);
+      document.getElementById('tour-next-btn').textContent = num === total ? '¡Empezar!' : 'Siguiente';
+
+      document.getElementById('tour-dots').innerHTML = tourState.steps.map((_, i) => `
+        <span class="h-1.5 rounded-full transition-all ${i === tourState.stepIndex ? 'w-5 bg-urg-blue' : 'w-1.5 bg-slate-200'}"></span>
+      `).join('');
+
+      requestAnimationFrame(() => positionTourSpotlight(step));
+    }
+
+    function positionTourSpotlight(step) {
+      const backdrop = document.getElementById('tour-backdrop');
+      const spotlight = document.getElementById('tour-spotlight');
+      const tapLabel = document.getElementById('tour-tap-label');
+      const cardWrapper = document.getElementById('tour-card-wrapper');
+
+      const target = step.targetSelector ? document.querySelector(step.targetSelector) : null;
+      const rect = target ? target.getBoundingClientRect() : null;
+      const hasValidRect = rect && rect.width > 0 && rect.height > 0;
+
+      if (!hasValidRect) {
+        spotlight.classList.add('hidden');
+        backdrop.classList.remove('hidden');
+        cardWrapper.style.top = '50%';
+        cardWrapper.style.bottom = 'auto';
+        cardWrapper.style.transform = 'translateY(-50%)';
+        return;
+      }
+
+      if (rect.top < 60 || rect.bottom > window.innerHeight - 60) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      setTimeout(() => {
+        const r = target.getBoundingClientRect();
+        const pad = 6;
+        backdrop.classList.add('hidden');
+        spotlight.classList.remove('hidden');
+        spotlight.style.top = `${Math.max(4, r.top - pad)}px`;
+        spotlight.style.left = `${Math.max(4, r.left - pad)}px`;
+        spotlight.style.width = `${r.width + pad * 2}px`;
+        spotlight.style.height = `${r.height + pad * 2}px`;
+        if (tapLabel) tapLabel.textContent = step.tapLabel || 'Toca aquí';
+
+        const spaceBelow = window.innerHeight - r.bottom;
+        cardWrapper.style.transform = 'none';
+        if (spaceBelow > 290) {
+          cardWrapper.style.top = `${Math.min(window.innerHeight - 300, r.bottom + 42)}px`;
+          cardWrapper.style.bottom = 'auto';
+        } else {
+          cardWrapper.style.top = 'auto';
+          cardWrapper.style.bottom = `${Math.min(window.innerHeight - 280, Math.max(16, window.innerHeight - r.top + 18))}px`;
+        }
+      }, 120);
+    }
+
+    function nextTourStep() {
+      if (tourState.stepIndex < tourState.steps.length - 1) {
+        tourState.stepIndex++;
+        renderTourStep();
+      } else {
+        closeGuidedTour(true);
+      }
+    }
+
+    function prevTourStep() {
+      if (tourState.stepIndex > 0) {
+        tourState.stepIndex--;
+        renderTourStep();
+      }
+    }
+
+    function closeGuidedTour(markSeen) {
+      tourState.active = false;
+      document.getElementById('tour-modal').classList.add('hidden');
+      if (markSeen && state.profile) {
+        localStorage.setItem(`urgencias_asnc_tour_seen_${state.profile}_v1`, 'true');
+      }
+      if (tourState.previousBlock && state.activeBlock !== tourState.previousBlock) {
+        switchBlock(tourState.previousBlock);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (tourState.active && tourState.steps[tourState.stepIndex]) {
+        positionTourSpotlight(tourState.steps[tourState.stepIndex]);
+      }
+    });
+
+    /**
+     * Banner, acceso oculto de administración y Toast
+     */
+    function dismissNotice() {
+      state.noticeDismissed = true;
+      localStorage.setItem(STORAGE_KEYS.noticeDismissed, 'true');
+      document.getElementById('notice-banner').classList.add('hidden');
+    }
+
+    function restoreNotice() {
+      state.noticeDismissed = false;
+      localStorage.removeItem(STORAGE_KEYS.noticeDismissed);
+      document.getElementById('notice-banner').classList.remove('hidden');
+      showToast('Banner de bienvenida visible de nuevo');
+    }
+
+    let footerTapCount = 0;
+    let footerTapTimer = null;
+    function handleFooterTap() {
+      footerTapCount++;
+      clearTimeout(footerTapTimer);
+      footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1400);
+      if (footerTapCount >= 5) {
+        footerTapCount = 0;
+        document.getElementById('admin-gear-btn').classList.remove('hidden');
+        openSettingsModal();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    /**
+     * Panel de Administración
+     */
+    function openSettingsModal() {
+      document.getElementById('settings-modal').classList.remove('hidden');
+      switchSettingsTab(state.settingsTab || 'crud');
+      renderAdminResourcesList();
+      updateSettingsStatusUI();
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function switchSettingsTab(tab) {
+      state.settingsTab = tab;
+      ['crud', 'sheets', 'security'].forEach(key => {
+        const btn = document.getElementById(`stab-${key}`);
+        const pane = document.getElementById(`settings-pane-${key}`);
+        const active = key === tab;
+        if (btn) {
+          btn.className = active
+            ? 'py-2 px-2 rounded-xl text-xs font-bold transition-all bg-urg-blue text-white shadow-sm'
+            : 'py-2 px-2 rounded-xl text-xs font-bold transition-all text-slate-500 hover:bg-white';
+        }
+        if (pane) pane.classList.toggle('hidden', !active);
+      });
+    }
+
+    function updateSettingsStatusUI() {
+      const dot = document.getElementById('data-source-dot');
+      const statusText = document.getElementById('settings-status-text');
+      const restoreBtn = document.getElementById('restore-demo-btn');
+
+      if (state.usingLiveSheets) {
+        if (dot) { dot.classList.remove('bg-amber-400'); dot.classList.add('bg-urg-sky'); }
+        if (statusText) statusText.textContent = `Google Sheets en vivo (${state.resources.length} recursos)`;
+        if (restoreBtn) restoreBtn.classList.remove('hidden');
+      } else {
+        if (dot) { dot.classList.remove('bg-urg-sky'); dot.classList.add('bg-amber-400'); }
+        if (statusText) statusText.textContent = `Catálogo local (${state.resources.length} recursos)`;
+      }
+    }
+
+    function renderAdminResourcesList() {
+      const list = document.getElementById('admin-resources-list');
+      const countEl = document.getElementById('admin-res-count');
+      if (!list) return;
+      if (countEl) countEl.textContent = String(state.resources.length);
+
+      list.innerHTML = state.resources.map(res => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-bold text-urg-blue uppercase">${escapeHtml(res.bloque)} · ${escapeHtml(res.etiqueta || '')}</p>
+            <p class="text-xs font-bold text-urg-ink truncate">${escapeHtml(res.titulo)}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editResourceForm('${escapeJs(res.id)}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 hover:text-urg-blue">Editar</button>
+            <button type="button" onclick="deleteResource('${escapeJs(res.id)}')" class="px-2 py-1 rounded-lg ${state.deleteConfirmId === res.id ? 'bg-red-600 text-white' : 'bg-red-50 text-red-600'} text-[11px] font-bold">
+              ${state.deleteConfirmId === res.id ? '¿Confirmar?' : 'Borrar'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveResourceForm(event) {
+      event.preventDefault();
+      const id = document.getElementById('edit-res-id').value;
+      const bloque = document.getElementById('res-bloque').value;
+      const etiqueta = document.getElementById('res-etiqueta').value.trim() || bloque;
+      const tipo = document.getElementById('res-tipo').value;
+      const protegido = document.getElementById('res-protegido').checked;
+      const titulo = document.getElementById('res-titulo').value.trim();
+      const descripcion = document.getElementById('res-descripcion').value.trim();
+      const url = document.getElementById('res-url').value.trim();
+      if (!titulo) return;
+
+      if (id) {
+        const idx = state.resources.findIndex(r => r.id === id);
+        if (idx !== -1) state.resources[idx] = { ...state.resources[idx], bloque, etiqueta, tipo, protegido, titulo, descripcion, url };
+        showToast('Recurso actualizado localmente');
+      } else {
+        state.resources.push({ id: `local-${Date.now()}`, bloque, etiqueta, tipo, protegido, titulo, descripcion, url, activo: true, orden: state.resources.length + 1 });
+        showToast('Recurso añadido localmente');
+      }
+
+      persistResources();
+      resetResourceForm();
+      renderAdminResourcesList();
+      renderCategoryProgress();
+      renderTagFilters();
+      renderResources();
+    }
+
+    function editResourceForm(id) {
+      const res = state.resources.find(r => r.id === id);
+      if (!res) return;
+      document.getElementById('edit-res-id').value = res.id;
+      document.getElementById('res-bloque').value = res.bloque || 'Bienvenida';
+      document.getElementById('res-etiqueta').value = res.etiqueta || '';
+      document.getElementById('res-tipo').value = res.tipo || 'Vídeo';
+      document.getElementById('res-protegido').checked = Boolean(res.protegido);
+      document.getElementById('res-titulo').value = res.titulo || '';
+      document.getElementById('res-descripcion').value = res.descripcion || '';
+      document.getElementById('res-url').value = res.url || '';
+      document.getElementById('form-mode-title').textContent = 'Editar recurso';
+      document.getElementById('save-res-btn').textContent = 'Guardar cambios';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+    }
+
+    function resetResourceForm() {
+      document.getElementById('resource-form').reset();
+      document.getElementById('edit-res-id').value = '';
+      document.getElementById('form-mode-title').textContent = 'Añadir nuevo recurso';
+      document.getElementById('save-res-btn').textContent = 'Añadir recurso a la app';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function deleteResource(id) {
+      if (state.deleteConfirmId !== id) {
+        state.deleteConfirmId = id;
+        renderAdminResourcesList();
+        return;
+      }
+      state.deleteConfirmId = null;
+      state.resources = state.resources.filter(r => r.id !== id);
+      persistResources();
+      renderAdminResourcesList();
+      renderCategoryProgress();
+      renderTagFilters();
+      renderResources();
+      showToast('Recurso eliminado localmente');
+    }
+
+    function restoreDefaultCatalog() {
+      state.resources = DEFAULT_RESOURCES.map(r => ({ ...r }));
+      state.usingLiveSheets = false;
+      activePlanillas = PLANILLAS_2026.map(p => ({ ...p }));
+      persistResources();
+      persistPlanillas();
+      updateSettingsStatusUI();
+      renderAdminResourcesList();
+      renderCategoryProgress();
+      renderTagFilters();
+      renderResources();
+      showToast('Catálogo de respaldo restaurado');
+    }
+
+    function updateUnitPassword() {
+      const val = (document.getElementById('admin-pass-input').value || '').trim();
+      if (!val) return;
+      state.unitPassword = val;
+      localStorage.setItem(STORAGE_KEYS.password, val);
+      showToast('Contraseña actualizada localmente');
+    }
+
+    function relockSession() {
+      state.sessionUnlocked = false;
+      sessionStorage.removeItem(STORAGE_KEYS.unlocked);
+      renderResources();
+      showToast('Planillas bloqueadas de nuevo');
+    }
+
+    /**
+     * Descargas auxiliares
+     */
+    function triggerFileDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadCsvCatalog() {
+      const header = ['Bloque', 'Etiqueta', 'Titulo', 'Descripcion', 'Tipo', 'URL_Drive', 'Protegido', 'Activo', 'Orden'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [header.join(',')];
+      state.resources.forEach((r, idx) => {
+        lines.push([
+          r.bloque, r.etiqueta, r.titulo, r.descripcion || '', r.tipo,
+          r.url || '', r.protegido ? 'Sí' : 'No', r.activo === false ? 'No' : 'Sí', r.orden || (idx + 1)
+        ].map(esc).join(','));
+      });
+      triggerFileDownload('urgencias_asnc_contenidos.csv', lines.join('\n'), 'text/csv;charset=utf-8;');
+      showToast('CSV descargado');
+    }
+
+    function downloadManifestJson() {
+      const manifest = {
+        name: 'Urgencias ASNC · Plan de Acogida',
+        short_name: 'URG ASNC',
+        description: 'Plan de Acogida a Nuevos Profesionales - Servicio de Urgencias Hospitalarias · Área Sanitaria Norte de Córdoba',
+        start_url: './index.html',
+        display: 'standalone',
+        background_color: '#F4F7FB',
+        theme_color: '#0C52C6',
+        orientation: 'portrait',
+        icons: [
+          { src: './Icono_URG.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: './Icono_URG.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      triggerFileDownload('manifest.json', JSON.stringify(manifest, null, 2), 'application/json');
+      showToast('manifest.json descargado');
+    }
+
+    function downloadServiceWorkerJs() {
+      const swCode = `const CACHE_NAME = 'urgencias-asnc-shell-v1';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './Icono_URG.png', './Planillas-urg.html'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS).catch(() => {})));
+  self.skipWaiting();
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('urgencias-asnc-') && k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  if (e.request.url.includes('docs.google.com')) return;
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+});`;
+      triggerFileDownload('sw.js', swCode, 'application/javascript');
+      showToast('sw.js descargado');
+    }
+
+    /**
+     * Instalación PWA y Service Worker
+     */
+    let deferredInstallPrompt = null;
+
+    function initInstallPrompt() {
+      const installBtn = document.getElementById('install-app-btn');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone && installBtn) installBtn.classList.add('hidden');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) installBtn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        showToast('Urgencias ASNC instalada en tu dispositivo');
+      });
+    }
+
+    async function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById('install-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeInstallModal() {
+      document.getElementById('install-modal').classList.add('hidden');
+    }
+
+    function registerPwaServiceWorker() {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
