@@ -12,6 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0C52C6" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="URG ASNC" />
@@ -27,14 +28,14 @@
   <meta property="og:site_name" content="Urgencias ASNC" />
   <meta property="og:title" content="Urgencias ASNC · Plan de Acogida" />
   <meta property="og:description" content="Plan de Acogida a Nuevos Profesionales del Servicio de Urgencias Hospitalarias · Área Sanitaria Norte de Córdoba." />
-  <meta property="og:url" content="https://lechado4-lang.github.io/urg-asnc/" />
-  <meta property="og:image" content="https://lechado4-lang.github.io/urg-asnc/Icono_URG.png" />
+  <meta property="og:url" content="https://uci-urg-hvp-asnc.github.io/URG-ASNC/" />
+  <meta property="og:image" content="https://uci-urg-hvp-asnc.github.io/URG-ASNC/Icono_URG.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:locale" content="es_ES" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Urgencias ASNC · Plan de Acogida" />
   <meta name="twitter:description" content="Plan de Acogida a Nuevos Profesionales · Urgencias Área Sanitaria Norte de Córdoba." />
-  <meta name="twitter:image" content="https://lechado4-lang.github.io/urg-asnc/Icono_URG.png" />
+  <meta name="twitter:image" content="https://uci-urg-hvp-asnc.github.io/URG-ASNC/Icono_URG.png" />
 
   <title>Urgencias ASNC · Plan de Acogida</title>
 
@@ -750,6 +751,15 @@
        ========================================================= -->
   <script>
     /**
+     * Envío seguro de eventos personalizados a Google Analytics 4
+     */
+    function trackEvent(eventName, params = {}) {
+      if (typeof gtag === 'function') {
+        gtag('event', eventName, params);
+      }
+    }
+
+    /**
      * Logotipo SVG corporativo Urgencias ASNC (misma cuadrícula 4x4 en azul + aro exterior)
      */
     function createUrgLogoSVG() {
@@ -786,10 +796,10 @@
 
     /**
      * Enlaces CSV en vivo de Google Sheets ("URG App Plan Acogida")
-     * Pega el enlace CSV de la pestaña "Configuración" en LIVE_SHEETS_CONFIG_URL cuando la publiques.
      */
     const LIVE_SHEETS_CONTENIDOS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR--qjiWWbCE-lWC5btX6CckFB1htD8GPIa91nPlZBSMmFAmJFOhutEaZwevYInCNKzL9PWRsBlnjCI/pub?gid=0&single=true&output=csv';
-const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR--qjiWWbCE-lWC5btX6CckFB1htD8GPIa91nPlZBSMmFAmJFOhutEaZwevYInCNKzL9PWRsBlnjCI/pub?gid=1700712196&single=true&output=csv';
+    const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR--qjiWWbCE-lWC5btX6CckFB1htD8GPIa91nPlZBSMmFAmJFOhutEaZwevYInCNKzL9PWRsBlnjCI/pub?gid=1700712196&single=true&output=csv';
+
     /**
      * 4 enlaces reales de las Planillas Urgencias 2026
      */
@@ -1229,6 +1239,7 @@ const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1
       localStorage.setItem(STORAGE_KEYS.profile, profile);
       state.activeBlock = 'Bienvenida';
       state.activeTag = 'Todas';
+      trackEvent('seleccion_perfil', { perfil: profile });
       showMainApp();
     }
 
@@ -1250,6 +1261,7 @@ const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1
     function switchBlock(block) {
       state.activeBlock = block;
       state.activeTag = 'Todas';
+      trackEvent('cambio_bloque', { bloque: block });
       updateBlockTabsUI();
       renderCategoryProgress();
       renderTagFilters();
@@ -1614,6 +1626,12 @@ const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1
 
     function launchResourceViewer(resource) {
       markResourceAsViewed(resource);
+      trackEvent('abrir_recurso', {
+        titulo: resource.titulo,
+        bloque: resource.bloque,
+        etiqueta: resource.etiqueta || 'Sin etiqueta',
+        tipo: resource.tipo
+      });
       if (resource.tipo === 'Planillas') {
         openPlanillasViewer(resource);
       } else {
@@ -2465,7 +2483,7 @@ const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1
     }
 
     function downloadServiceWorkerJs() {
-      const swCode = `const CACHE_NAME = 'urgencias-asnc-shell-v1';
+      const swCode = `const CACHE_NAME = 'urgencias-asnc-shell-v2';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './Icono_URG.png', './Planillas-urg.html'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS).catch(() => {})));
