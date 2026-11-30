@@ -123,9 +123,18 @@
         </p>
       </div>
 
-      <!-- Tarjetas táctiles de selección de perfil -->
-      <div class="my-8 space-y-3.5">
-        <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-400">
+      <!-- Código opcional + Tarjetas táctiles de selección de perfil -->
+      <div class="my-6 space-y-3.5">
+        <div class="p-3.5 rounded-2xl bg-urg-bg border border-slate-200/80 space-y-1.5">
+          <label for="welcome-user-code" class="block text-[11px] font-bold uppercase tracking-wider text-urg-dark">
+            Código de acogida <span class="font-normal text-slate-400 normal-case">(opcional)</span>
+          </label>
+          <input id="welcome-user-code" type="text" autocomplete="off" autocapitalize="characters"
+            placeholder="Ej. ASNC-001 (si te lo ha dado supervisión)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold uppercase tracking-wider text-urg-ink placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-urg-blue focus:ring-2 focus:ring-urg-blue/20" />
+        </div>
+
+        <p class="text-center text-xs font-bold uppercase tracking-wider text-slate-400 pt-1">
           Selecciona tu perfil profesional
         </p>
 
@@ -751,7 +760,7 @@
        ========================================================= -->
   <script>
     /**
-     * Envío seguro de eventos personalizados a Google Analytics 4
+     * Envío seguro de eventos personalizados y User-ID a Google Analytics 4
      */
     function trackEvent(eventName, params = {}) {
       if (typeof gtag === 'function') {
@@ -759,8 +768,35 @@
       }
     }
 
+    function applyAnalyticsUserId(rawCode) {
+      const clean = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9._-]/g, '');
+      if (!clean) return;
+      state.userId = clean;
+      localStorage.setItem(STORAGE_KEYS.userId, clean);
+      if (typeof gtag === 'function') {
+        gtag('config', 'G-MXW0MYNR8G', { user_id: clean });
+        gtag('set', 'user_properties', { codigo_acogida: clean });
+      }
+    }
+
+    function captureUserIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const urlUid = params.get('uid');
+      if (urlUid) {
+        applyAnalyticsUserId(urlUid);
+        params.delete('uid');
+        const cleanQuery = params.toString();
+        const newUrl = window.location.pathname + (cleanQuery ? `?${cleanQuery}` : '') + window.location.hash;
+        window.history.replaceState({}, document.title, newUrl);
+      } else if (state.userId) {
+        applyAnalyticsUserId(state.userId);
+      }
+      const codeInput = document.getElementById('welcome-user-code');
+      if (codeInput && state.userId) codeInput.value = state.userId;
+    }
+
     /**
-     * Logotipo SVG corporativo Urgencias ASNC (misma cuadrícula 4x4 en azul + aro exterior)
+     * Logotipo SVG corporativo Urgencias ASNC (cuadrícula 4x4 en azul + aro exterior)
      */
     function createUrgLogoSVG() {
       const circles = [
@@ -839,7 +875,7 @@
     ];
 
     /**
-     * Catálogo de respaldo integrado con tus recursos actuales de Urgencias
+     * Catálogo de respaldo integrado
      */
     const DEFAULT_RESOURCES = [
       {
@@ -1109,11 +1145,14 @@
       noticeDismissed: 'urgencias_asnc_notice_dismissed',
       viewedTags: 'urgencias_asnc_viewed_tags_v1',
       viewedResources: 'urgencias_asnc_viewed_resources_v1',
-      tagOrder: 'urgencias_asnc_tag_order_v1'
+      tagOrder: 'urgencias_asnc_tag_order_v1',
+      userId: 'urgencias_asnc_user_id',
+      completedPrefix: 'urgencias_asnc_completed_'
     };
 
     let activePlanillas = loadInitialPlanillas();
     let currentViewerPlanillas = activePlanillas;
+    let emptySearchTimer = null;
 
     function loadInitialPlanillas() {
       try {
@@ -1156,6 +1195,7 @@
 
     const state = {
       profile: localStorage.getItem(STORAGE_KEYS.profile) || null,
+      userId: localStorage.getItem(STORAGE_KEYS.userId) || '',
       activeBlock: 'Bienvenida',
       activeTag: 'Todas',
       searchQuery: '',
@@ -1175,6 +1215,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       try {
+        captureUserIdFromUrl();
+
         const svgLogo = createUrgLogoSVG();
         const welcomeLogo = document.getElementById('welcome-logo-container');
         const headerLogo = document.getElementById('header-logo-container');
@@ -1235,6 +1277,10 @@
     });
 
     function selectProfile(profile) {
+      const codeInput = document.getElementById('welcome-user-code');
+      if (codeInput && codeInput.value.trim()) {
+        applyAnalyticsUserId(codeInput.value);
+      }
       state.profile = profile;
       localStorage.setItem(STORAGE_KEYS.profile, profile);
       state.activeBlock = 'Bienvenida';
@@ -1244,6 +1290,8 @@
     }
 
     function openProfileSwitcher() {
+      const codeInput = document.getElementById('welcome-user-code');
+      if (codeInput) codeInput.value = state.userId || '';
       document.getElementById('main-app').classList.add('hidden');
       document.getElementById('profile-screen').classList.remove('hidden');
     }
@@ -1399,6 +1447,14 @@
       titleEl.textContent = `Progreso ${roleName}`;
       if (pendingCount === 0) {
         summaryEl.textContent = `${viewedCount}/${total} recursos · ¡Completado!`;
+        const doneKey = `${STORAGE_KEYS.completedPrefix}${state.activeBlock}`;
+        if (localStorage.getItem(doneKey) !== 'true') {
+          localStorage.setItem(doneKey, 'true');
+          trackEvent('acogida_completada', {
+            perfil: state.activeBlock,
+            total_recursos: total
+          });
+        }
       } else {
         const vistosTxt = viewedCount === 1 ? 'recurso visto' : 'recursos vistos';
         const pendTxt = pendingCount === 1 ? 'pendiente' : 'pendientes';
@@ -1515,6 +1571,16 @@
       if (filtered.length === 0) {
         listEl.innerHTML = '';
         emptyEl.classList.remove('hidden');
+        if (state.searchQuery.length >= 3) {
+          clearTimeout(emptySearchTimer);
+          const q = state.searchQuery;
+          emptySearchTimer = setTimeout(() => {
+            trackEvent('busqueda_sin_resultados', {
+              termino_busqueda: q,
+              perfil: state.profile || 'Sin perfil'
+            });
+          }, 1000);
+        }
         return;
       }
 
@@ -2483,7 +2549,7 @@
     }
 
     function downloadServiceWorkerJs() {
-      const swCode = `const CACHE_NAME = 'urgencias-asnc-shell-v2';
+      const swCode = `const CACHE_NAME = 'urgencias-asnc-shell-v3';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './Icono_URG.png', './Planillas-urg.html'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS).catch(() => {})));
@@ -2520,6 +2586,7 @@ self.addEventListener('fetch', (e) => {
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
         if (installBtn) installBtn.classList.add('hidden');
+        trackEvent('app_instalada', { perfil: state.profile || 'Sin perfil' });
         showToast('Urgencias ASNC instalada en tu dispositivo');
       });
     }
