@@ -747,7 +747,36 @@
         </div>
       </div>
     </div>
+<!-- Modal de requisitos previos obligatorios -->
+    <div id="prereq-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl animate-fade-up space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="w-11 h-11 rounded-2xl bg-urg-soft text-urg-blue flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+          </div>
+          <button onclick="closePrereqModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
 
+        <div>
+          <h3 class="text-base font-bold text-urg-ink">Es necesario visualizar antes:</h3>
+          <p id="prereq-target-text" class="text-xs text-slate-500 mt-1">
+            Completa estos recursos básicos para desbloquear el contenido:
+          </p>
+        </div>
+
+        <ol id="prereq-list" class="space-y-2 text-xs"></ol>
+
+        <button onclick="closePrereqModal()" class="w-full py-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition-colors">
+          Cerrar
+        </button>
+      </div>
+    </div>
     <!-- Toast de notificaciones -->
     <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-urg-ink text-white text-xs font-semibold shadow-xl flex items-center gap-2 max-w-[90vw]">
       <span class="w-2 h-2 rounded-full bg-urg-sky shrink-0"></span>
@@ -1407,7 +1436,7 @@
     }
 
     function markResourceAsViewed(resource) {
-      if (!resource || !isProfessionalBlock(resource.bloque)) return;
+      if (!resource) return;
       const key = getResourceTrackKey(resource);
       if (key && !state.viewedResources.includes(key)) {
         state.viewedResources.push(key);
@@ -1502,7 +1531,9 @@
         const viewed = isTagViewed(state.activeBlock, tag);
         const baseClasses = isActive
           ? 'bg-urg-blue text-white border-urg-blue shadow-sm'
-          : 'bg-white text-slate-600 border-slate-200 hover:border-urg-blue/50 hover:text-urg-blue';
+          : (viewed
+              ? 'bg-urg-soft text-urg-dark border-urg-blue/40 hover:border-urg-blue'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-urg-blue/50 hover:text-urg-blue');
 
         const tickHtml = viewed
           ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-urg-soft text-urg-blue'} shrink-0" title="Sección consultada">
@@ -1625,7 +1656,10 @@
     function createResourceCardHtml(res) {
       const meta = getResourceTypeMeta(res.tipo);
       const isPlanilla = res.tipo === 'Planillas';
-      const viewed = isProfessionalBlock(res.bloque) && isResourceViewed(res);
+      const viewed = isResourceViewed(res);
+      const cardBgClass = viewed
+        ? 'bg-urg-soft/80 border-urg-blue/35'
+        : (isPlanilla ? 'bg-white border-amber-200/90' : 'bg-white border-slate-200/80');
 
       const lockBadge = res.protegido
         ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">
@@ -1649,8 +1683,7 @@
         <button type="button"
           ${isPlanilla ? 'data-tour-planillas="true"' : ''}
           onclick="openResource('${escapeJs(res.id)}')"
-          class="w-full text-left p-4 rounded-2xl bg-white border ${isPlanilla ? 'border-amber-200/90' : 'border-slate-200/80'} hover:border-urg-blue active:scale-[0.99] transition-all shadow-card flex items-start gap-3.5 group">
-          <div class="w-11 h-11 rounded-2xl ${meta.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-blue active:scale-[0.99] transition-all shadow-card flex items-start gap-3.5 group">          <div class="w-11 h-11 rounded-2xl ${meta.iconBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
             ${meta.icon}
           </div>
           <div class="flex-1 min-w-0">
@@ -1677,9 +1710,57 @@
     /**
      * Apertura de recursos y control de contraseña
      */
+    function getMissingPrerequisites(resource) {
+      const reqs = Array.isArray(resource.requisitos) ? resource.requisitos : [];
+      if (reqs.length === 0) return [];
+      return reqs
+        .map(reqTitle => {
+          const normReq = normalizeHeader(reqTitle);
+          const match = state.resources.find(r =>
+            r.activo !== false && normalizeHeader(r.titulo) === normReq
+          );
+          return match ? { title: match.titulo, resource: match } : { title: reqTitle, resource: null };
+        })
+        .filter(item => !item.resource || !isResourceViewed(item.resource));
+    }
+
+    function openPrereqModal(resource, missingList) {
+      const modal = document.getElementById('prereq-modal');
+      const listEl = document.getElementById('prereq-list');
+      const targetEl = document.getElementById('prereq-target-text');
+      if (targetEl) {
+        targetEl.textContent = `Para abrir "${resource.titulo}", completa primero:`;
+      }
+      if (listEl) {
+        listEl.innerHTML = missingList.map((item, idx) => `
+          <li class="p-3 rounded-xl bg-urg-bg border border-urg-sky/60 flex items-center justify-between gap-2">
+            <span class="font-bold text-urg-ink leading-snug">${idx + 1}. ${escapeHtml(item.title)}</span>
+            ${item.resource
+              ? `<button type="button" onclick="closePrereqModal(); openResource('${escapeJs(item.resource.id)}')"
+                   class="px-2.5 py-1.5 rounded-lg bg-urg-blue text-white text-[11px] font-bold shrink-0 hover:bg-urg-dark">
+                   Ver ahora
+                 </button>`
+              : ''}
+          </li>
+        `).join('');
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePrereqModal() {
+      const modal = document.getElementById('prereq-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
     function openResource(id) {
       const resource = state.resources.find(r => r.id === id);
       if (!resource) return;
+
+      const missing = getMissingPrerequisites(resource);
+      if (missing.length > 0) {
+        openPrereqModal(resource, missing);
+        return;
+      }
 
       if (resource.protegido && !state.sessionUnlocked) {
         state.pendingResource = resource;
@@ -1915,6 +1996,7 @@
       const idxProt = col('protegido');
       const idxActivo = col('activo');
       const idxOrden = col('orden');
+      const idxReq = col('requisito');
 
       const parsedResources = [];
       const extractedPlanillas = [];
@@ -1937,6 +2019,9 @@
         const url = idxUrl !== -1 ? String(cols[idxUrl] || '').trim() : '';
         const protegido = idxProt !== -1 ? isTruthyCell(cols[idxProt]) : false;
         const orden = idxOrden !== -1 && cols[idxOrden] !== '' ? (Number(cols[idxOrden]) || i) : i;
+        const requisitos = idxReq !== -1
+          ? String(cols[idxReq] || '').split(';').map(s => s.trim()).filter(Boolean)
+          : [];
 
         if (normalizeHeader(tipo).includes('planilla')) {
           const lower = titulo.toLowerCase();
@@ -1964,7 +2049,8 @@
               url,
               protegido: true,
               activo: true,
-              orden
+              orden,
+              requisitos,
             };
             planillaCardByBlock.set(bloque, card);
             parsedResources.push(card);
@@ -1982,7 +2068,8 @@
           url,
           protegido,
           activo: true,
-          orden
+          orden,
+          requisitos,
         });
       }
 
