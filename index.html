@@ -370,7 +370,7 @@
     </div>
 
     <!-- =========================================================
-         3. MODAL DE CONTRASEÑA PARA PLANILLAS URGENCIAS 2026
+         3. MODAL DE CONTRASEÑA PARA PLANILLAS URGENCIAS
          ========================================================= -->
     <div id="password-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl animate-fade-up">
@@ -387,7 +387,7 @@
           </button>
         </div>
 
-        <h3 class="text-lg font-bold text-urg-ink">Acceso a Planillas Urgencias 2026</h3>
+        <h3 class="text-lg font-bold text-urg-ink">Acceso a Planillas Urgencias</h3>
         <p id="password-resource-title" class="text-xs text-slate-500 mt-1 leading-relaxed">
           Introduce la contraseña de la unidad. Una vez desbloqueado, permanecerá abierto durante toda la sesión.
         </p>
@@ -619,7 +619,7 @@
           <!-- TAB 3: CONTRASEÑA -->
           <div id="settings-pane-security" class="hidden space-y-4">
             <div class="space-y-2">
-              <label for="admin-pass-input" class="block text-xs font-bold text-urg-ink">Contraseña de Planillas Urgencias 2026</label>
+              <label for="admin-pass-input" class="block text-xs font-bold text-urg-ink">Contraseña de Planillas Urgencias</label>
               <div class="flex gap-2">
                 <input id="admin-pass-input" type="text" value="URG2026"
                   class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono font-bold focus:outline-none focus:bg-white focus:border-urg-blue" />
@@ -866,7 +866,7 @@
     const LIVE_SHEETS_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR--qjiWWbCE-lWC5btX6CckFB1htD8GPIa91nPlZBSMmFAmJFOhutEaZwevYInCNKzL9PWRsBlnjCI/pub?gid=1700712196&single=true&output=csv';
 
     /**
-     * 4 enlaces reales de las Planillas Urgencias 2026
+     * 4 enlaces reales de las Planillas Urgencias
      */
     const PLANILLAS_2026 = [
       {
@@ -1885,7 +1885,7 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
       const blockPlanillas = activePlanillas.filter(p => p.bloque === resource.bloque);
       currentViewerPlanillas = blockPlanillas.length > 0 ? blockPlanillas : activePlanillas;
 
-      if (badgeEl) badgeEl.textContent = 'Planillas Urgencias 2026';
+      if (badgeEl) badgeEl.textContent = 'Planillas Urgencias';
       if (planillasBar) planillasBar.classList.remove('hidden');
       if (modal) modal.classList.remove('hidden');
 
@@ -2038,7 +2038,7 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
           if (!planillaCardByBlock.has(bloque)) {
             const groupTitle = bloque === 'Enfermería'
               ? 'Planillas Enfermería Urgencias 2026'
-              : (bloque === 'TCAE' ? 'Planillas TCAEs Urgencias 2026' : 'Planillas Urgencias 2026');
+              : (bloque === 'TCAE' ? 'Planillas TCAEs Urgencias' : 'Planillas Urgencias');
             const card = {
               id: `res-planillas-${normalizeHeader(bloque)}`,
               bloque,
@@ -2238,7 +2238,7 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
           icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>`
         },
         {
-          title: 'Consulta las Planillas Urgencias 2026',
+          title: 'Consulta las Planillas Urgencias',
           description: 'Tus cuadrantes de turnos del mes actual y del mes próximo están protegidos con la contraseña de la unidad.',
           tip: 'Solo introducirás la contraseña una vez por sesión y podrás pellizcar con dos dedos para ampliar la planilla.',
           targetSelector: '[data-tour-planillas="true"]',
