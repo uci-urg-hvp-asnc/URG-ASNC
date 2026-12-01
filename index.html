@@ -1721,7 +1721,7 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
           );
           return match ? { title: match.titulo, resource: match } : { title: reqTitle, resource: null };
         })
-        .filter(item => !item.resource || !isResourceViewed(item.resource));
+        .filter(item => !item.resource || (item.resource.id !== resource.id && !isResourceViewed(item.resource)));
     }
 
     function openPrereqModal(resource, missingList) {
