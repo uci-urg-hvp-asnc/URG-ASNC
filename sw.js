@@ -1,5 +1,5 @@
 // Service Worker ligero para habilitar instalación PWA de Urgencias ASNC
-const CACHE_NAME = 'urgencias-asnc-shell-v4';
+const CACHE_NAME = 'urgencias-asnc-shell-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
