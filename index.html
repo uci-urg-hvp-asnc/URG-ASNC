@@ -803,8 +803,8 @@
       state.userId = clean;
       localStorage.setItem(STORAGE_KEYS.userId, clean);
       if (typeof gtag === 'function') {
-        gtag('config', 'G-MXW0MYNR8G', { user_id: clean });
         gtag('set', 'user_properties', { codigo_acogida: clean });
+        gtag('config', 'G-MXW0MYNR8G', { user_id: clean });
       }
     }
 
@@ -1777,7 +1777,8 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
         titulo: resource.titulo,
         bloque: resource.bloque,
         etiqueta: resource.etiqueta || 'Sin etiqueta',
-        tipo: resource.tipo
+        tipo: resource.tipo,
+        perfil: state.profile || resource.bloque
       });
       if (resource.tipo === 'Planillas') {
         openPlanillasViewer(resource);
