@@ -1713,12 +1713,14 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
     function getMissingPrerequisites(resource) {
       const reqs = Array.isArray(resource.requisitos) ? resource.requisitos : [];
       if (reqs.length === 0) return [];
+      const activeList = state.resources.filter(r => r.activo !== false);
       return reqs
         .map(reqTitle => {
           const normReq = normalizeHeader(reqTitle);
-          const match = state.resources.find(r =>
-            r.activo !== false && normalizeHeader(r.titulo) === normReq
-          );
+          const match =
+            activeList.find(r => r.bloque === resource.bloque && normalizeHeader(r.titulo) === normReq) ||
+            activeList.find(r => r.bloque === 'Bienvenida' && normalizeHeader(r.titulo) === normReq) ||
+            activeList.find(r => normalizeHeader(r.titulo) === normReq);
           return match ? { title: match.titulo, resource: match } : { title: reqTitle, resource: null };
         })
         .filter(item => !item.resource || (item.resource.id !== resource.id && !isResourceViewed(item.resource)));
