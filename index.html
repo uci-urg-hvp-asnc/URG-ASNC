@@ -1773,6 +1773,73 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
       launchResourceViewer(resource);
     }
 
+    const viewerTimer = {
+      resource: null,
+      startedAt: null,
+      accumulatedMs: 0,
+      openedExternal: false
+    };
+
+    function startViewerTimer(resource) {
+      if (viewerTimer.resource) stopAndTrackViewerTimer(false);
+      viewerTimer.resource = resource;
+      viewerTimer.accumulatedMs = 0;
+      viewerTimer.openedExternal = false;
+      viewerTimer.startedAt = document.hidden ? null : Date.now();
+    }
+
+    function pauseViewerTimer() {
+      if (viewerTimer.resource && viewerTimer.startedAt) {
+        viewerTimer.accumulatedMs += Date.now() - viewerTimer.startedAt;
+        viewerTimer.startedAt = null;
+      }
+    }
+
+    function resumeViewerTimer() {
+      if (viewerTimer.resource && !viewerTimer.startedAt) {
+        viewerTimer.startedAt = Date.now();
+      }
+    }
+
+    function stopAndTrackViewerTimer(useBeacon = false) {
+      if (!viewerTimer.resource) return;
+      pauseViewerTimer();
+      const res = viewerTimer.resource;
+      const seconds = Math.min(3600, Math.max(1, Math.round(viewerTimer.accumulatedMs / 1000)));
+      const params = {
+        titulo: res.titulo,
+        bloque: res.bloque,
+        etiqueta: res.etiqueta || 'Sin etiqueta',
+        tipo: res.tipo,
+        perfil: state.profile || res.bloque,
+        duracion_segundos: seconds,
+        nueva_pestana: viewerTimer.openedExternal ? 'Sí' : 'No'
+      };
+      if (useBeacon) params.transport_type = 'beacon';
+      trackEvent('tiempo_recurso', params);
+
+      viewerTimer.resource = null;
+      viewerTimer.startedAt = null;
+      viewerTimer.accumulatedMs = 0;
+      viewerTimer.openedExternal = false;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseViewerTimer();
+      else resumeViewerTimer();
+    });
+
+    window.addEventListener('pagehide', () => {
+      stopAndTrackViewerTimer(true);
+    });
+
+    const viewerExternalBtn = document.getElementById('viewer-external-btn');
+    if (viewerExternalBtn) {
+      viewerExternalBtn.addEventListener('click', () => {
+        if (viewerTimer.resource) viewerTimer.openedExternal = true;
+      });
+    }
+
     function launchResourceViewer(resource) {
       markResourceAsViewed(resource);
       trackEvent('abrir_recurso', {
@@ -1782,6 +1849,7 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
         tipo: resource.tipo,
         perfil: state.profile || resource.bloque
       });
+      startViewerTimer(resource);
       if (resource.tipo === 'Planillas') {
         openPlanillasViewer(resource);
       } else {
@@ -1931,6 +1999,7 @@ class="w-full text-left p-4 rounded-2xl border ${cardBgClass} hover:border-urg-b
     }
 
     function closeViewerModal() {
+      stopAndTrackViewerTimer(false);
       const modal = document.getElementById('viewer-modal');
       const iframe = document.getElementById('viewer-iframe');
       if (modal) modal.classList.add('hidden');
